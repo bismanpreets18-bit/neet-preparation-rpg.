@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEET Preparation RPG</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{--bg:#0b1020;--panel:#141d33;--panel2:#1a2742;--line:#2b3a59;--text:#eef3ff;--muted:#9eacc7;--accent:#8b7cff;--green:#42d6a4;--gold:#ffc96b;--red:#ff7d8b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#20234b 0,#0b1020 42%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:10px 14px;background:var(--accent);color:white;font-weight:700}button:hover{filter:brightness(1.1)}
+button{min-height:42px}button.secondary{background:#293858;color:#e9efff}button.danger{background:#542c42;color:#ffdce2}
+header{max-width:1200px;margin:auto;padding:28px 22px 12px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#8b7cff,#42d6a4);display:grid;place-items:center;font-size:24px;font-weight:900;color:#0b1020}
+h1{font-size:clamp(22px,4vw,32px);margin:0}.sub{color:var(--muted);font-size:13px;margin-top:5px}.deadline{border:1px solid #514a83;background:#211f42;color:#dcd7ff;padding:10px 14px;border-radius:12px;font-size:13px}
+nav{max-width:1200px;margin:8px auto 20px;padding:0 22px;display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+nav button{background:transparent;color:var(--muted);border:1px solid transparent;white-space:nowrap}nav button.active{background:#25294c;color:white;border-color:#514b87}
+main{max-width:1200px;margin:auto;padding:0 22px 50px}
+.cloud-panel{max-width:1156px;margin:0 auto 16px;padding:14px 18px;background:#141d33;border:1px solid #2b3a59;border-radius:16px}
+.cloud-panel h2{font-size:16px;margin:0 0 8px}.cloud-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.cloud-actions input{flex:1;min-width:220px;background:#0d1629;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}.cloud-status{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}.view{display:none}.view.active{display:block}
+.hero{background:linear-gradient(115deg,#29275a,#173c4b);border:1px solid #4a4b7c;border-radius:22px;padding:24px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.hero h2{font-size:clamp(22px,4vw,34px);margin:0 0 8px}.hero p{color:#c7d2ed;margin:0;max-width:650px;line-height:1.5}.level-pill{background:#10182b99;border:1px solid #7e77bc;padding:14px 18px;border-radius:15px;min-width:190px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:16px 0}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}.card h3{margin:0 0 12px;font-size:15px;color:#cbd7f2}.big{font-size:30px;font-weight:850;letter-spacing:-1px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}.bar{height:9px;background:#0c1426;border-radius:99px;overflow:hidden;margin:10px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:99px;width:0}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 12px}.section-head h2{margin:0;font-size:21px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.subject-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.subject{background:#111a2e;border:1px solid var(--line);border-radius:14px;padding:13px}.subject strong{display:block;font-size:13px;margin-bottom:6px}.subject span{font-size:12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:15px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select,.field input,.field select{background:#0d1629;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
+.toolbar input{flex:1;min-width:180px}.lecture{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #273551}.lecture:last-child{border-bottom:0}.lecture input{width:18px;height:18px;accent-color:var(--green)}.lecture.done .lecture-title{text-decoration:line-through;color:#8fa0bd}.lecture-title{font-weight:650;font-size:14px}.lecture-meta{font-size:12px;color:var(--muted);margin-top:5px}.xp{font-size:12px;color:var(--green);font-weight:800;white-space:nowrap}
+.subject-block{margin-bottom:18px}.subject-title{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.subject-title h3{margin:0;font-size:16px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:12px;color:var(--muted)}.field input,.field select{width:100%}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.target-row{display:grid;grid-template-columns:1fr 110px 90px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.target-row:last-child{border-bottom:0}
+.statline{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin:9px 0}.history-item{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:13px}.history-item:last-child{border-bottom:0}
+.notice{background:#282541;border:1px solid #514b87;color:#ddd9ff;border-radius:12px;padding:12px;font-size:13px;line-height:1.5}.success{color:var(--green)}.empty{padding:25px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:#71809c;font-size:12px;padding:20px}
+@media(max-width:850px){.grid3{grid-template-columns:1fr}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){header{padding:16px 14px 10px}.cloud-panel{margin:0 14px 14px;padding:13px}.cloud-actions{display:grid;grid-template-columns:1fr}.cloud-actions input{min-width:0;width:100%}main{padding:0 14px 36px}nav{padding:0 14px;margin-bottom:14px}.formgrid{grid-template-columns:1fr}.target-row{grid-template-columns:1fr 75px 75px}.hero{padding:18px}.lecture{grid-template-columns:24px minmax(0,1fr)}.lecture .xp{grid-column:2}.subject-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">R</div><div><h1>NEET Preparation RPG</h1><div class="sub">Study with purpose. Earn XP. Level up.</div></div></div>
+  <div class="deadline">🏁 Syllabus deadline: <strong>31 March 2027</strong></div>
+</header>
+<nav>
+  <button class="active" data-view="dashboard">Dashboard</button>
+  <button data-view="syllabus">Syllabus & Lectures</button>
+  <button data-view="weekly">Weekly Missions</button>
+  <button data-view="tests">Tests & Revision</button>
+  <button data-view="history">Activity History</button>
+</nav>
+<section class="cloud-panel" aria-label="Google Drive backup">
+  <h2>☁️ Google Drive backup</h2>
+  <div class="small">Progress saves on this device automatically. Connect Google Drive to back it up and restore it on another device. Automatic uploads work while your Google access session is active; reconnect after it expires or after reopening the site.</div>
+  <div class="cloud-actions">
+    <input id="googleClientId" type="text" placeholder="Paste your Google OAuth Client ID here" aria-label="Google OAuth Client ID">
+    <button onclick="connectGoogleDrive()">Connect Google Drive</button>
+    <button class="secondary" onclick="saveToDrive()">Save to Drive</button>
+    <button class="secondary" onclick="loadFromDrive()">Restore from Drive</button>
+  </div>
+  <div id="cloudStatus" class="cloud-status" aria-live="polite">Not connected. Your progress is still saved locally in this browser.</div>
+</section>
+<main>
+<section id="dashboard" class="view active">
+  <div class="hero">
+    <div><h2>Your NEET quest starts here.</h2><p>Complete lectures, revise consistently, attempt tests and build your preparation streak. Your lifetime XP is permanent; weekly ranks are recalculated.</p></div>
+    <div class="level-pill"><div class="small">CURRENT PLAYER LEVEL</div><div class="big" id="levelName">Level 1</div><div class="small" id="levelXp">0 / 500 XP to next level</div><div class="bar"><span id="levelBar"></span></div></div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>⚡ Lifetime XP</h3><div class="big" id="totalXp">0</div><div class="small">Your all-time earned XP</div><div class="bar"><span id="lifetimeBar"></span></div><div class="small" id="highestLevel">Highest level: 1</div></div>
+    <div class="card"><h3>📚 Syllabus Progress</h3><div class="big" id="lectureProgress">0 / 73</div><div class="small" id="lectureHours">0 of 410h 15m completed</div><div class="bar"><span id="syllabusBar"></span></div><div class="small" id="remaining">All lectures are waiting for you.</div></div>
+    <div class="card"><h3>🏆 This Week</h3><div class="big" id="weeklyRank">Bronze</div><div class="small" id="weeklyScore">Provisional weekly score: 0</div><div class="bar"><span id="weeklyBar"></span></div><div class="small" id="weekDates"></div></div>
+  </div>
+  <div class="section-head"><h2>Subject progress</h2><span class="small">73 videos · 5 playlists</span></div>
+  <div class="subject-grid" id="subjectProgress"></div>
+  <div class="panel" style="margin-top:16px"><div class="section-head"><h2>Quick actions</h2></div><div class="row"><button onclick="showView('syllabus')">Continue lectures</button><button class="secondary" onclick="showView('weekly')">Update weekly targets</button><button class="secondary" onclick="showView('tests')">Log a test / revision</button><button class="secondary" onclick="completeDaily()">Complete today's targets (+25 XP)</button></div><p class="small" id="dailyMessage">Daily target reward can be claimed once per calendar day.</p></div>
+</section>
+
+<section id="syllabus" class="view">
+  <div class="section-head"><h2>Syllabus & lecture tracker</h2><span class="small">Tick a lecture only when you finish it.</span></div>
+  <div class="notice">Lecture XP is based on the full video duration. Completing a lecture awards XP once; unticking it reverses that lecture's reward. Long lectures can be watched across multiple days, but mark them complete only after finishing the full video.</div>
+  <div class="panel" style="margin-top:14px">
+    <div class="toolbar"><input id="lectureSearch" placeholder="Search lecture or topic..." oninput="renderSyllabus()"><select id="subjectFilter" onchange="renderSyllabus()"><option value="all">All subjects</option><option>Physics</option><option>Biology</option><option>Physical Chemistry</option><option>Organic Chemistry</option><option>Inorganic Chemistry</option></select><select id="statusFilter" onchange="renderSyllabus()"><option value="all">All lectures</option><option value="pending">Pending</option><option value="done">Completed</option></select></div>
+    <div id="syllabusList"></div>
+  </div>
+</section>
+
+<section id="weekly" class="view">
+  <div class="section-head"><h2>Weekly missions</h2><span class="small" id="weekLabel"></span></div>
+  <div class="notice">Set targets that fit your week. Suggested lecture workload is around 28 hours/week to finish the 410-hour playlist by 31 March 2027, leaving the rest of your 7–8 hour daily study budget for MCQs, revision and tests. Adjust the target if needed.</div>
+  <div class="grid3">
+    <div class="card"><h3>Weekly target score</h3><div class="big" id="targetScore">0%</div><div class="small">Based on completed target units</div><div class="bar"><span id="targetBar"></span></div></div>
+    <div class="card"><h3>Test performance</h3><div class="big" id="testScore">—</div><div class="small" id="testScoreNote">No test recorded; not counted as zero.</div></div>
+    <div class="card"><h3>Combined weekly rank</h3><div class="big" id="rankCard">Bronze</div><div class="small" id="rankExplanation">70% targets + 30% test performance when tests are recorded.</div></div>
+  </div>
+  <div class="panel">
+    <div class="section-head"><h2>My targets this week</h2><button class="secondary" onclick="resetTargets()">Reset to suggestions</button></div>
+    <div class="small" style="margin-bottom:12px">Enter the amount you want to achieve this week. Update progress as you go.</div>
+    <div id="targetRows"></div>
+    <div class="row" style="margin-top:14px"><button onclick="saveTargets()">Save target changes</button><button class="secondary" onclick="addCustomTarget()">+ Add custom target</button><button class="secondary" onclick="completeWeeklyBonus()">Claim weekly bonus (+100 XP)</button></div>
+    <p class="small" id="targetMessage">Weekly bonus is available once all targets are completed.</p>
+  </div>
+  <div class="panel"><h3 style="margin-top:0">How weekly ranking works</h3><p class="small">Target completion contributes 70% of your score. Test performance contributes 30% once you record a test. If no test is recorded, the score is provisional and missing tests are not treated as zero.</p><div class="statline"><span>0–39 · Bronze</span><strong>40–54 · Silver</strong></div><div class="statline"><span>55–69 · Gold</span><strong>70–84 · Platinum</strong></div><div class="statline"><span>85–94 · Diamond</span><strong>95–100 · NEET Legend</strong></div></div>
+</section>
+
+<section id="tests" class="view">
+  <div class="section-head"><h2>Tests & revision</h2><span class="small">Record your learning, not just your hours.</span></div>
+  <div class="panel">
+    <h3 style="margin-top:0">Log a test</h3>
+    <div class="formgrid">
+      <div class="field"><label>Test name</label><input id="testName" placeholder="e.g. Laws of Motion test"></div>
+      <div class="field"><label>Test type</label><select id="testType"><option>Chapter test</option><option>Unit test</option><option>Full mock test</option></select></div>
+      <div class="field"><label>Marks obtained (%)</label><input id="testMarks" type="number" min="0" max="100" placeholder="e.g. 78"></div>
+    </div>
+    <div class="row" style="margin-top:14px"><button onclick="logTest()">Save test (+10 attempt XP + performance XP)</button></div>
+    <p class="small">Enter your percentage score from 0 to 100. Test attempt XP is +10, with up to +10 additional XP for performance.</p>
+  </div>
+  <div class="panel">
+    <h3 style="margin-top:0">Log a revision session</h3>
+    <div class="formgrid">
+      <div class="field"><label>Topic / chapter revised</label><input id="revisionTopic" placeholder="e.g. Cell Structure"></div>
+      <div class="field"><label>Subject</label><select id="revisionSubject"><option>Physics</option><option>Biology</option><option>Physical Chemistry</option><option>Organic Chemistry</option><option>Inorganic Chemistry</option></select></div>
+      <div class="field"><label>Revision type</label><select id="revisionType"><option>Chapter revision</option><option>Unit revision</option><option>Formula / NCERT revision</option></select></div>
+    </div>
+    <div class="row" style="margin-top:14px"><button onclick="logRevision()">Complete revision (+15 XP)</button></div>
+  </div>
+  <div class="panel"><h3 style="margin-top:0">Study planning reminder</h3><p class="small">Your daily maximum is 7–8 hours. A practical starting split is about 4 hours of lectures, 1.5 hours of MCQs, 1 hour of revision and 30 minutes of test analysis. Keep breaks outside those study hours and adjust on test days.</p></div>
+</section>
+
+<section id="history" class="view">
+  <div class="section-head"><h2>Activity history</h2><span class="small">Your complete XP audit log</span></div>
+  <div class="notice">Every XP change is recorded here. This history is also used to calculate lifetime XP and audit corrections, so do not manually edit or delete its entries.</div>
+  <div class="panel" style="margin-top:14px"><div id="historyList"></div></div>
+</section>
+</main>
+<footer>NEET Preparation RPG · Local browser save plus optional Google Drive backup.</footer>
+<div class="cloud-panel" style="margin-bottom:24px">
+  <h2>Google Drive setup (one-time)</h2>
+  <ol class="small" style="line-height:1.8;padding-left:20px">
+    <li>Open <a href="https://console.cloud.google.com/" target="_blank" rel="noopener" style="color:#b9b0ff">Google Cloud Console</a> and create a project.</li>
+    <li>Enable <strong>Google Drive API</strong> for that project.</li>
+    <li>Configure the OAuth consent screen and add your Google account as a test user if the app is in testing mode.</li>
+    <li>Create an OAuth Client ID of type <strong>Web application</strong>. Add the website's exact address under <strong>Authorized JavaScript origins</strong>. For local testing, use <code>http://localhost:8000</code> when serving the folder with a local server. A <code>file://</code> address will not work for Google sign-in.</li>
+    <li>Copy the Client ID into the Google Drive box above, then select <strong>Connect Google Drive</strong> and approve access.</li>
+  </ol>
+  <p class="small">This app stores one private backup file in your Drive app data area (not in the normal My Drive file list). It does not receive your Google password. Your local browser save continues to work even when Drive is disconnected. Google access tokens are kept only in memory, so you may need to reconnect after refreshing or reopening the site. To use the same progress on your phone and computer, open the same hosted website on both and connect the same Google account.</p>
+</div>
+
+<script>
+const DATA = {
+"Physics":[
+["Basic Maths","4:59:41"],["Vectors","5:24:47"],["Units and Measurements & Vectors","3:26:01"],["Motion in a Straight Line","8:10:21"],["Motion in a Plane","7:25:15"],["Laws of Motion and Friction","8:44:26"],["Circular Motion","5:20:50"],["Work, Energy & Power","7:38:34"],["Centre of Mass","9:01:51"],["Rotational Motion","6:40:41"],["Gravitation","7:45:31"],["Mechanical Properties of Solids","2:51:38"],["Mechanical Properties of Fluids","9:05:44"],["Thermal Properties of Matter","7:21:11"],["Kinetic Theory & Thermodynamics","7:21:33"],["Simple Harmonic Motion","7:13:54"],["Waves","7:59:55"],["Ray Optics and Optical Instruments","10:08:31"],["Wave Optics","4:45:04"],["Electric Charges and Fields","8:43:20"],["Electric Potential & Capacitance (Electrostatic Potential)","5:09:02"],["Capacitance","5:40:19"],["Current Electricity","7:53:48"],["Moving Charges & Magnetism","7:07:11"],["Magnetism and Matter","3:23:42"],["Electromagnetic Induction","7:01:04"],["Alternating Current","5:32:02"],["Electromagnetic Waves","2:29:11"],["Dual Nature and Photoelectric Effect","4:06:28"],["Atomic Physics","2:21:50"],["Nuclei","3:20:48"],["Semiconductor Electronics","6:00:10"]],
+"Biology":[
+["Cell Structure & Function","11:20:25"],["Diversity in Living World","10:42:36"],["Plant Physiology","9:04:40"],["Ecology","7:18:55"],["Structural Organisation in Plants & Animals","3:40:36"],["Human Physiology (Part 1)","3:29:46"],["Human Physiology (Part 2)","3:22:31"],["Human Physiology (Part 3)","3:01:41"],["Human Physiology (Part 4)","2:02:20"],["Human Physiology (Part 5)","3:27:07"],["Genetics (Part 1)","3:40:11"],["Genetics (Part 2)","1:01:25"],["Complete Reproduction","7:52:00"],["Structural Organisation in Plant & Animal","8:44:14"],["Evolution, Animal Kingdom (Phyla) & Plant Hormones","7:53:33"],["Biology in Human Welfare","4:39:06"],["Biotechnology","4:05:00"]],
+"Physical Chemistry":[
+["Mole Concept","4:38:41"],["Solutions","4:35:46"],["Redox Reaction & Volumetric Analysis","1:41:51"],["Thermodynamics","3:27:02"],["Equilibrium","9:00:11"],["Electrochemistry","6:02:03"],["Chemical Kinetics","5:20:49"],["Structure of Atom","4:16:59"]],
+"Organic Chemistry":[
+["IUPAC Nomenclature","3:52:26"],["Isomerism","5:02:56"],["GOC","5:47:16"],["Hydrocarbon","4:59:21"],["Haloalkanes and Haloarenes (Part 1)","2:56:02"],["Haloalkanes and Haloarenes (Part 2)","1:34:12"],["Alcohols, Ethers & Phenols","3:50:23"],["Aldehydes, Ketones & Carboxylic Acids","4:21:30"],["Amines & Diazonium Salt","2:27:18"],["Biomolecules","3:32:33"],["POC + Purification, QL, QN Analysis","3:01:50"]],
+"Inorganic Chemistry":[
+["Periodic Table","6:44:35"],["Chemical Bonding","8:12:06"],["P-Block Element & Salt Analysis","6:51:15"],["The d&f Block Element","3:17:38"],["Coordination Compounds","9:00:00"]]
+};
+const STORAGE="neetRpg_v1";
+const CLIENT_STORAGE="neetRpg_google_client_id";
+const DRIVE_FILE_STORAGE="neetRpg_drive_file_id";
+const DRIVE_FILENAME="neet-rpg-progress.json";
+let googleToken="";
+let googleTokenClient=null;
+let cloudSyncTimer=null;
+const subjects=Object.keys(DATA);
+const lectures=[];
+for(const subject of subjects) DATA[subject].forEach((v,i)=>lectures.push({id:subject+"-"+i,subject,title:v[0],duration:v[1],seconds:toSeconds(v[1])}));
+const totalSeconds=lectures.reduce((a,l)=>a+l.seconds,0);
+let state=loadState();
+function toSeconds(t){return t.split(":").reduce((a,n)=>a*60+Number(n),0)}
+function durationText(sec){let h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return h+"h "+String(m).padStart(2,"0")+"m"}
+function xpFor(seconds){let h=seconds/3600;if(h<2)return 10;if(h<3)return 15;if(h<4)return 20;if(h<5)return 25;if(h<6)return 30;if(h<7)return 35;if(h<=9)return 45;return 50}
+function freshState(){return {completed:{},lectureWeeks:{},history:[],targets:{},weeklyBonus:{},dailyClaims:{},highestLevel:1}}
+function loadState(){try{let saved=JSON.parse(localStorage.getItem(STORAGE)||"{}");let merged={...freshState(),...saved};merged.lectureWeeks=merged.lectureWeeks||{};return merged}catch(e){return freshState()}}
+function save(){localStorage.setItem(STORAGE,JSON.stringify(state));renderAll();scheduleCloudSave()}
+function cloudMessage(message){const el=document.getElementById("cloudStatus");if(el)el.textContent=message}
+function getClientId(){return (document.getElementById("googleClientId")?.value||localStorage.getItem(CLIENT_STORAGE)||"").trim()}
+function initGoogleTokenClient(){
+ const clientId=getClientId();
+ if(!clientId){cloudMessage("Add your Google OAuth Client ID first. See the setup steps below the website.");return false}
+ if(!window.google?.accounts?.oauth2){cloudMessage("Google sign-in is still loading. Wait a moment and try again.");return false}
+ localStorage.setItem(CLIENT_STORAGE,clientId);
+ googleTokenClient=google.accounts.oauth2.initTokenClient({client_id:clientId,scope:"https://www.googleapis.com/auth/drive.appdata",callback:async(response)=>{
+  if(response.error){cloudMessage("Google connection failed: "+response.error);return}
+  googleToken=response.access_token;
+  cloudMessage("Connected to Google Drive. Checking your backup…");
+  await syncOnConnect();
+ }});
+ return true;
+}
+function connectGoogleDrive(){if(!initGoogleTokenClient())return;googleTokenClient.requestAccessToken({prompt:"consent"})}
+function requestDriveToken(){return new Promise((resolve,reject)=>{
+ if(!googleTokenClient&&!initGoogleTokenClient())return reject(new Error("Google Client ID or sign-in library is missing."));
+ googleTokenClient.callback=(r)=>{if(r.error){reject(new Error(r.error));return}googleToken=r.access_token;resolve(googleToken)};
+ googleTokenClient.requestAccessToken({prompt:googleToken?"":"consent"});
+ })}
+async function driveRequest(url,options={}){
+ const token=googleToken||await requestDriveToken();
+ const response=await fetch(url,{...options,headers:{Authorization:"Bearer "+token,...(options.headers||{})}});
+ if(!response.ok){let detail="";try{detail=(await response.json()).error?.message||""}catch(e){}throw new Error(detail||("Google Drive error ("+response.status+")"))}
+ if(response.status===204)return null;return response.json();
+}
+async function findDriveFile(){
+ const q=encodeURIComponent("name='"+DRIVE_FILENAME+"' and 'appDataFolder' in parents and trashed=false");
+ const result=await driveRequest("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q="+q+"&fields=files(id,name,modifiedTime)&pageSize=10");
+ const savedId=localStorage.getItem(DRIVE_FILE_STORAGE);
+ return (result.files||[]).find(f=>f.id===savedId)||(result.files||[])[0]||null;
+}
+async function uploadDriveState(){
+ const payload=JSON.stringify({app:"NEET Preparation RPG",version:1,savedAt:new Date().toISOString(),state});
+ let file=await findDriveFile();
+ if(file){await driveRequest("https://www.googleapis.com/upload/drive/v3/files/"+file.id+"?uploadType=media",{method:"PATCH",headers:{"Content-Type":"application/json"},body:payload});localStorage.setItem(DRIVE_FILE_STORAGE,file.id)}
+ else{
+  const boundary="neetRpgBoundary";
+  const metadata={name:DRIVE_FILENAME,mimeType:"application/json",parents:["appDataFolder"]};
+  const body="--"+boundary+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify(metadata)+"\r\n--"+boundary+"\r\nContent-Type: application/json\r\n\r\n"+payload+"\r\n--"+boundary+"--";
+  const created=await driveRequest("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+boundary},body});localStorage.setItem(DRIVE_FILE_STORAGE,created.id);
+ }
+ cloudMessage("Backup saved to Google Drive · "+new Date().toLocaleString());
+}
+async function saveToDrive(){try{cloudMessage("Saving your progress to Google Drive…");await requestDriveToken();await uploadDriveState()}catch(e){cloudMessage("Could not save: "+e.message+". Reconnect Google Drive and try again.")}}
+async function loadFromDrive(){try{cloudMessage("Looking for your Google Drive backup…");await requestDriveToken();const file=await findDriveFile();if(!file){cloudMessage("No Google Drive backup found yet. Use Save to Drive first.");return}const data=await driveRequest("https://www.googleapis.com/drive/v3/files/"+file.id+"?alt=media");if(!data.state)throw new Error("The backup file does not contain valid RPG progress.");if(!confirm("Restore the Google Drive backup? This will replace the progress currently saved in this browser."))return;state={...freshState(),...data.state};localStorage.setItem(STORAGE,JSON.stringify(state));localStorage.setItem(DRIVE_FILE_STORAGE,file.id);renderAll();cloudMessage("Progress restored from Google Drive · backup from "+new Date(data.savedAt||file.modifiedTime).toLocaleString())}catch(e){cloudMessage("Could not restore: "+e.message+". Reconnect Google Drive and try again.")}}
+async function syncOnConnect(){try{const file=await findDriveFile();if(file){const data=await driveRequest("https://www.googleapis.com/drive/v3/files/"+file.id+"?alt=media");if(data.state&&confirm("A Google Drive backup was found. Restore it to this device? Choose Cancel to upload this device's current progress instead.")){state={...freshState(),...data.state};localStorage.setItem(STORAGE,JSON.stringify(state));localStorage.setItem(DRIVE_FILE_STORAGE,file.id);renderAll();cloudMessage("Restored your Google Drive progress.")}else{await uploadDriveState()}}else{await uploadDriveState()}}catch(e){cloudMessage("Connected, but sync did not finish: "+e.message)}}
+function scheduleCloudSave(){if(!googleToken)return;clearTimeout(cloudSyncTimer);cloudSyncTimer=setTimeout(()=>uploadDriveState().catch(e=>cloudMessage("Local save succeeded; Drive backup needs attention: "+e.message)),1200)}
+function localDateKey(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function weekKey(d=new Date()){let x=new Date(d);x.setHours(0,0,0,0);let day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return localDateKey(x)}
+function weekDates(){let start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-((start.getDay()+6)%7));let end=new Date(start);end.setDate(start.getDate()+6);return start.toLocaleDateString(undefined,{day:"numeric",month:"short"})+" – "+end.toLocaleDateString(undefined,{day:"numeric",month:"short"})}
+function getTargets(){let k=weekKey();if(!state.targets[k])state.targets[k]=[{id:"lectures",name:"Lecture hours",goal:28,done:0,unit:"hours"},{id:"revision",name:"Revision sessions",goal:2,done:0,unit:"sessions"},{id:"chapter",name:"Chapter / unit tests",goal:2,done:0,unit:"tests"},{id:"mock",name:"Full mock tests",goal:1,done:0,unit:"tests"}];return state.targets[k]}
+function addHistory(label,delta,detail=""){state.history.unshift({date:new Date().toISOString(),label,delta,detail});}
+function xpTotal(){return state.history.reduce((a,x)=>a+(Number(x.delta)||0),0)}
+function levelInfo(xp){let level=Math.floor(xp/500)+1;return {level,into:xp%500,need:500,highest:Math.max(level,state.highestLevel||1)}}
+function rankName(score){if(score>=95)return"NEET Legend";if(score>=85)return"Diamond Warrior";if(score>=70)return"Platinum Warrior";if(score>=55)return"Gold Warrior";if(score>=40)return"Silver Warrior";return"Bronze Warrior"}
+function completedHours(){return lectures.filter(l=>state.completed[l.id]).reduce((a,l)=>a+l.seconds,0)}
+function currentTests(){let k=weekKey();return state.history.filter(x=>x.kind==="test"&&x.week===k)}
+function targetDone(t,k=weekKey()){
+ if(t.id==="lectures"){
+  let completed=state.history.filter(x=>x.kind==="lecture"&&x.week===k).reduce((a,x)=>a+(Number(x.seconds)||0),0);
+  let reversed=state.history.filter(x=>x.kind==="lecture_reversal"&&(x.completionWeek||x.week)===k).reduce((a,x)=>a+Math.abs(Number(x.seconds)||0),0);
+  return Math.max(0,(completed-reversed)/3600);
+ }
+ return Math.max(0,Number(t.done)||0);
+}
+function targetCompletion(){
+ let ts=getTargets();if(!ts.length)return 0;
+ let ratios=ts.map(t=>{let goal=Math.max(0,Number(t.goal)||0);return goal?Math.min(1,targetDone(t)/goal):1});
+ return Math.round(ratios.reduce((a,b)=>a+b,0)/ratios.length*100);
+}
+function weekScore(){let target=targetCompletion(),tests=currentTests();if(!tests.length)return {score:target,provisional:true,target,test:null};let avg=tests.reduce((a,t)=>a+t.mark,0)/tests.length;return {score:Math.round(target*.7+avg*.3),provisional:false,target,test:Math.round(avg)}}
+function renderDashboard(){
+ let xp=xpTotal(),lv=levelInfo(xp),done=lectures.filter(l=>state.completed[l.id]).length,hrs=completedHours();
+ document.getElementById("totalXp").textContent=xp.toLocaleString();document.getElementById("levelName").textContent="Level "+lv.level;document.getElementById("levelXp").textContent=lv.into+" / 500 XP to next level";document.getElementById("levelBar").style.width=(lv.into/5)+"%";document.getElementById("lifetimeBar").style.width=(lv.into/5)+"%";document.getElementById("highestLevel").textContent="Highest level: "+Math.max(lv.highest,state.highestLevel||1);
+ state.highestLevel=Math.max(lv.highest,state.highestLevel||1);
+ document.getElementById("lectureProgress").textContent=done+" / "+lectures.length;document.getElementById("lectureHours").textContent=durationText(hrs)+" of "+durationText(totalSeconds)+" completed";document.getElementById("syllabusBar").style.width=(done/lectures.length*100)+"%";document.getElementById("remaining").textContent=durationText(totalSeconds-hrs)+" lecture time remaining";
+ let s=weekScore();document.getElementById("weeklyRank").textContent=rankName(s.score);document.getElementById("weeklyScore").textContent=(s.provisional?"Provisional ":"")+"weekly score: "+s.score+"/100";document.getElementById("weeklyBar").style.width=s.score+"%";document.getElementById("weekDates").textContent=weekDates();
+ document.getElementById("subjectProgress").innerHTML=subjects.map(sub=>{let arr=lectures.filter(l=>l.subject===sub),n=arr.filter(l=>state.completed[l.id]).length;return `<div class="subject"><strong>${sub}</strong><span>${n}/${arr.length} lectures · ${Math.round(n/arr.length*100)}%</span><div class="bar"><span style="width:${n/arr.length*100}%"></span></div></div>`}).join("");
+ let today=localDateKey();document.getElementById("dailyMessage").textContent=state.dailyClaims[today]?"Today's +25 XP daily target reward has been claimed.":"Daily target reward can be claimed once per calendar day.";
+}
+function renderSyllabus(){
+ let q=(document.getElementById("lectureSearch")?.value||"").toLowerCase(),sub=document.getElementById("subjectFilter")?.value||"all",status=document.getElementById("statusFilter")?.value||"all";
+ let html="";subjects.filter(s=>sub==="all"||s===sub).forEach(subject=>{let arr=lectures.filter(l=>l.subject===subject&&(!q||(l.title+" "+l.subject).toLowerCase().includes(q))&&(status==="all"||(status==="done"&&state.completed[l.id])||(status==="pending"&&!state.completed[l.id])));if(!arr.length)return;let n=arr.filter(l=>state.completed[l.id]).length;html+=`<div class="subject-block"><div class="subject-title"><h3>${subject}</h3><span class="small">${n}/${DATA[subject].length} completed</span></div>`;arr.forEach(l=>{let done=!!state.completed[l.id],xp=xpFor(l.seconds);html+=`<div class="lecture ${done?"done":""}"><input type="checkbox" ${done?"checked":""} onchange="toggleLecture('${l.id}')"><div><div class="lecture-title">${l.title}</div><div class="lecture-meta">${l.duration} · ${durationText(l.seconds)} · ${subject}</div></div><div class="xp">${done?"Completed":"+"+xp+" XP"}</div></div>`});html+="</div>"});document.getElementById("syllabusList").innerHTML=html||'<div class="empty">No lectures match your search.</div>';
+}
+function renderWeekly(){
+ let ts=getTargets(),score=weekScore();document.getElementById("weekLabel").textContent=weekDates();document.getElementById("targetScore").textContent=score.target+"%";document.getElementById("targetBar").style.width=score.target+"%";document.getElementById("testScore").textContent=score.test===null?"—":score.test+"%";document.getElementById("testScoreNote").textContent=score.test===null?"No test recorded; not counted as zero.":currentTests().length+" test(s) recorded";document.getElementById("rankCard").textContent=rankName(score.score);document.getElementById("rankExplanation").textContent=score.provisional?"Provisional: test component is waiting for a recorded test.":"Combined score: 70% targets + 30% test marks.";
+ document.getElementById("targetRows").innerHTML=ts.map((t,i)=>{let done=targetDone(t);return `<div class="target-row"><div><strong>${escapeHtml(t.name)}</strong><div class="small">${Number(done.toFixed(1))} / ${Number(t.goal)||0} ${escapeHtml(t.unit||"")}</div></div><input aria-label="Target goal" type="number" min="0" value="${Number(t.goal)||0}" id="goal${i}"><input aria-label="Target completed" type="number" min="0" value="${Number(done.toFixed(1))}" id="done${i}" ${t.id==="lectures"?"disabled title='Automatically calculated from lectures completed this week'":""}></div>`}).join("");
+ document.getElementById("targetMessage").textContent=state.weeklyBonus[weekKey()]?"Weekly +100 XP bonus already claimed.":"Complete all targets to unlock the +100 XP weekly bonus.";
+}
+function renderHistory(){let h=state.history;document.getElementById("historyList").innerHTML=h.length?h.map(x=>`<div class="history-item"><div><strong>${escapeHtml(x.label)}</strong><div class="small">${new Date(x.date).toLocaleString()} ${x.detail?"· "+escapeHtml(x.detail):""}</div></div><strong class="${x.delta>=0?"success":""}">${x.delta>0?"+":""}${x.delta} XP</strong></div>`).join(""):'<div class="empty">No activity yet. Complete a lecture to earn your first XP.</div>'}
+function renderAll(){renderDashboard();renderSyllabus();renderWeekly();renderHistory()}
+function toggleLecture(id){
+ let l=lectures.find(x=>x.id===id);if(!l)return;let xp=xpFor(l.seconds);
+ if(state.completed[id]){
+  let originalWeek=state.lectureWeeks?.[id]||weekKey();
+  delete state.completed[id];if(state.lectureWeeks)delete state.lectureWeeks[id];
+  addHistory("Reversed: "+l.title,-xp,l.subject+" · completion unchecked");
+  Object.assign(state.history[0],{kind:"lecture_reversal",week:weekKey(),completionWeek:originalWeek,seconds:l.seconds});
+ }else{
+  state.completed[id]=true;state.lectureWeeks=state.lectureWeeks||{};state.lectureWeeks[id]=weekKey();
+  addHistory("Lecture completed: "+l.title,xp,l.subject+" · "+l.duration);
+  Object.assign(state.history[0],{kind:"lecture",week:weekKey(),seconds:l.seconds});
+ }
+ save()
+}
+function completeDaily(){let today=localDateKey();if(state.dailyClaims[today]){alert("You have already claimed today's daily target XP.");return}state.dailyClaims[today]=true;addHistory("Daily targets completed",25,"Daily reward");save()}
+function saveTargets(){let ts=getTargets();ts.forEach((t,i)=>{let g=document.getElementById("goal"+i),d=document.getElementById("done"+i);if(g)t.goal=Math.max(0,Number(g.value)||0);if(d&&t.id!=="lectures")t.done=Math.max(0,Number(d.value)||0)});save()}
+function resetTargets(){if(!confirm("Reset this week's targets to the suggested defaults?"))return;delete state.targets[weekKey()];save()}
+function addCustomTarget(){let name=prompt("Name your custom weekly target:");if(!name||!name.trim())return;let unit=prompt("Unit (e.g. sessions, chapters, hours):","sessions")||"units";getTargets().push({id:"custom-"+Date.now(),name:name.trim(),goal:1,done:0,unit});save()}
+function completeWeeklyBonus(){saveTargets();let ts=getTargets();if(state.weeklyBonus[weekKey()]){alert("This week's bonus has already been claimed.");return}if(!ts.length||ts.some(t=>targetDone(t)<(Number(t.goal)||0))){alert("Finish every weekly target before claiming the bonus.");return}state.weeklyBonus[weekKey()]=true;addHistory("Weekly targets completed bonus",100,"Weekly completion reward");save()}
+function logTest(){let name=document.getElementById("testName").value.trim(),mark=Number(document.getElementById("testMarks").value),type=document.getElementById("testType").value;if(!name||document.getElementById("testMarks").value===""||!Number.isFinite(mark)||mark<0||mark>100){alert("Enter a test name and a percentage from 0 to 100.");return}let bonus=Math.round(mark/10),delta=10+bonus;state.history.unshift({date:new Date().toISOString(),label:"Test attempted: "+name,delta,detail:type+" · "+mark+"%",kind:"test",mark,week:weekKey()});let ts=getTargets(),t=ts.find(x=>x.id==="chapter");if(type==="Full mock test")t=ts.find(x=>x.id==="mock");if(t)t.done=Math.min(Number(t.goal)||0,(Number(t.done)||0)+1);document.getElementById("testName").value="";document.getElementById("testMarks").value="";save();showView("weekly")}
+function logRevision(){let topic=document.getElementById("revisionTopic").value.trim(),subject=document.getElementById("revisionSubject").value,type=document.getElementById("revisionType").value;if(!topic){alert("Enter the topic you revised.");return}addHistory("Revision completed: "+topic,15,subject+" · "+type);let t=getTargets().find(x=>x.id==="revision");if(t)t.done=Math.min(Number(t.goal)||0,(Number(t.done)||0)+1);document.getElementById("revisionTopic").value="";save()}
+
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));if(id==="weekly")renderWeekly();window.scrollTo({top:0,behavior:"smooth"})}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+renderAll();
+const savedClientId=localStorage.getItem(CLIENT_STORAGE);if(savedClientId)document.getElementById("googleClientId").value=savedClientId;
+</script>
+</body>
+</html>
