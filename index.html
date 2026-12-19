@@ -517,6 +517,8 @@ body.graph-modal-open{overflow:hidden}
   background:rgba(151,119,220,.15);
 }
 .revision-session-panel .activity-session-icon{background:rgba(83,169,149,.15)}
+.topic-add-button{min-height:42px;min-width:44px;padding:10px 14px;margin-top:8px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:600px){.topic-add-button{width:100%;font-size:14px;margin-top:10px}.custom-topic-panel button{width:100%;min-height:44px}.custom-topic-panel input{width:100%;max-width:none;min-height:42px;margin:4px 0 10px}}
 @media(max-width:900px){
   .activity-entry-grid{grid-template-columns:1fr}
 }
@@ -629,7 +631,7 @@ body.graph-modal-open{overflow:hidden}
   <div class="panel activity-session-panel test-session-panel">
     <div class="activity-session-heading"><span class="activity-session-icon">✍</span><div><h3>Test session</h3><p>Record a test, its chapters and your score.</p></div></div>
     <div class="formgrid">
-      <div class="field"><label>Find a chapter or topic to include</label><div class="activity-autocomplete"><input id="testName" autocomplete="off" placeholder="Type a chapter or topic (3+ letters)…" oninput="populateActivitySuggestions('test')" onfocus="populateActivitySuggestions('test')" onkeydown="handleActivityInputKey(event,'test')" aria-autocomplete="list" aria-controls="testSuggestions"><div id="testSuggestions" class="weekly-plan-suggestions" role="listbox" hidden></div></div><button type="button" class="secondary" style="margin-top:7px" onclick="addCustomActivityChapter('test')">+ Add typed chapter / custom topic</button><div id="testSelectedChapters" class="activity-selected-chapters"><span class="small">No chapters added yet.</span></div></div>
+      <div class="field"><label>Find a chapter or topic to include</label><div class="activity-autocomplete"><input id="testName" autocomplete="off" placeholder="Type a chapter or topic (3+ letters)…" oninput="populateActivitySuggestions('test')" onfocus="populateActivitySuggestions('test')" onkeydown="handleActivityInputKey(event,'test')" aria-autocomplete="list" aria-controls="testSuggestions"><div id="testSuggestions" class="weekly-plan-suggestions" role="listbox" hidden></div></div><button type="button" class="secondary topic-add-button" onclick="addCustomActivityChapter('test')">＋ Add this topic</button><div id="testSelectedChapters" class="activity-selected-chapters"><span class="small">No chapters added yet.</span></div></div>
       <div class="field"><label>Subject filter</label><select id="testSubject" onchange="populateActivitySuggestions('test')"><option>All subjects</option><option>Physics</option><option>Biology</option><option>Physical Chemistry</option><option>Organic Chemistry</option><option>Inorganic Chemistry</option></select></div>
       <div class="field"><label>Test type</label><select id="testType"><option>Chapter test</option><option>Unit test</option><option>Full mock test</option></select></div>
       <div class="field"><label>Marks obtained (%)</label><input id="testMarks" type="number" min="0" max="100" placeholder="e.g. 78"></div>
@@ -640,7 +642,7 @@ body.graph-modal-open{overflow:hidden}
   <div class="panel activity-session-panel revision-session-panel">
     <div class="activity-session-heading"><span class="activity-session-icon">📖</span><div><h3>Revision session</h3><p>Track the chapters and topics you revised.</p></div></div>
     <div class="formgrid">
-      <div class="field"><label>Find a chapter or topic to revise</label><div class="activity-autocomplete"><input id="revisionTopic" autocomplete="off" placeholder="Type a chapter or topic (3+ letters)…" oninput="populateActivitySuggestions('revision')" onfocus="populateActivitySuggestions('revision')" onkeydown="handleActivityInputKey(event,'revision')" aria-autocomplete="list" aria-controls="revisionSuggestions"><div id="revisionSuggestions" class="weekly-plan-suggestions" role="listbox" hidden></div></div><button type="button" class="secondary" style="margin-top:7px" onclick="toggleCustomRevisionTopic()">+ Add a custom topic</button><div id="revisionCustomTopicPanel" class="custom-topic-panel" hidden><label for="revisionCustomXp">Custom topic XP (ask ChatGPT for a suggested value, then enter it here)</label><input id="revisionCustomXp" type="number" min="1" max="100" value="10"><p class="small">Catalogue topics earn 10–50 XP automatically according to the matching lecture length. Custom topics use the XP you enter (1–100).</p><button type="button" onclick="addCustomActivityChapter('revision')">Add topic with this XP</button></div><div id="revisionSelectedChapters" class="activity-selected-chapters"><span class="small">No chapters added yet.</span></div></div>
+      <div class="field"><label>Find a chapter or topic to revise</label><div class="activity-autocomplete"><input id="revisionTopic" autocomplete="off" placeholder="Type a chapter or topic (3+ letters)…" oninput="populateActivitySuggestions('revision')" onfocus="populateActivitySuggestions('revision')" onkeydown="handleActivityInputKey(event,'revision')" aria-autocomplete="list" aria-controls="revisionSuggestions"><div id="revisionSuggestions" class="weekly-plan-suggestions" role="listbox" hidden></div></div><button type="button" class="secondary topic-add-button" onclick="toggleCustomRevisionTopic()">＋ Add this custom topic</button><div id="revisionCustomTopicPanel" class="custom-topic-panel" hidden><label for="revisionCustomXp">Custom topic XP (ask ChatGPT for a suggested value, then enter it here)</label><input id="revisionCustomXp" type="number" min="1" max="100" value="10"><p class="small">Catalogue topics earn 10–50 XP automatically according to the matching lecture length. Custom topics use the XP you enter (1–100).</p><button type="button" class="topic-add-button" onclick="addCustomActivityChapter('revision')">Add topic to revision session</button></div><div id="revisionSelectedChapters" class="activity-selected-chapters"><span class="small">No chapters added yet.</span></div></div>
       <div class="field"><label>Subject filter</label><select id="revisionSubject" onchange="populateActivitySuggestions('revision')"><option>All subjects</option><option>Physics</option><option>Biology</option><option>Physical Chemistry</option><option>Organic Chemistry</option><option>Inorganic Chemistry</option></select></div>
       <div class="field"><label>Revision type</label><select id="revisionType"><option>Chapter revision</option><option>Unit revision</option><option>Formula / NCERT revision</option></select></div>
     </div>
@@ -801,10 +803,15 @@ function chooseActivitySuggestion(kind,index){
  addActivityChapter(kind,{title:item.title,subject:item.subject,xp:xpFor(item.seconds||0),custom:false});
 }
 function handleActivityInputKey(event,kind){
- if(event.key!=="Enter")return;event.preventDefault();
+ const isEnter=event.key==="Enter"||event.keyCode===13;
+ if(!isEnter||event.isComposing)return;
+ event.preventDefault();
  const matches=activityChapterMatches[kind]||[];
  if(matches.length){chooseActivitySuggestion(kind,0);return}
- if(kind==="test")addCustomActivityChapter("test");else toggleCustomRevisionTopic();
+ // Enter is a convenience; the visible Add button is the reliable
+ // touch-friendly action on mobile keyboards.
+ if(kind==="test")addCustomActivityChapter("test");
+ else toggleCustomRevisionTopic();
 }
 function toggleCustomRevisionTopic(){const panel=document.getElementById("revisionCustomTopicPanel");if(!panel)return;panel.hidden=!panel.hidden;if(!panel.hidden)document.getElementById("revisionCustomXp")?.focus()}
 function hideActivitySuggestions(){["testSuggestions","revisionSuggestions"].forEach(id=>{const box=document.getElementById(id);if(box)box.hidden=true})}
