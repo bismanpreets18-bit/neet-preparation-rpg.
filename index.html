@@ -543,6 +543,10 @@ body.graph-modal-open{overflow:hidden}
   nav{overflow-x:auto!important;overflow-y:hidden!important}
 }
 
+
+.custom-topic-suggestion-action{display:block;width:100%;min-height:48px;margin-top:9px;padding:11px 13px;border:1px solid rgba(132,96,190,.35);border-radius:12px;background:rgba(143,105,218,.12);color:#493064;font:inherit;font-size:14px;font-weight:700;text-align:left;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.weekly-plan-no-match{padding:12px!important;line-height:1.4}
+@media(max-width:600px){.custom-topic-suggestion-action{font-size:13px;min-height:52px}.weekly-plan-no-match{padding:10px!important}}
 </style>
 </head>
 <body>
@@ -793,8 +797,20 @@ function populateActivitySuggestions(kind){
  if(query.length<3){activityChapterMatches[kind]=[];box.innerHTML="";box.hidden=true;return}
  const matches=lectures.filter(l=>(subject==="All subjects"||l.subject===subject)&&l.title.toLocaleLowerCase().includes(query));
  activityChapterMatches[kind]=matches.slice(0,12);
- box.innerHTML=activityChapterMatches[kind].length?activityChapterMatches[kind].map((l,i)=>`<button type="button" class="weekly-plan-suggestion" role="option" onmousedown="event.preventDefault()" onclick="chooseActivitySuggestion('${kind}',${i})"><strong>${escapeHtml(l.title)}</strong><small>${escapeHtml(l.subject)}</small></button>`).join(""):`<div class="weekly-plan-no-match">No matching chapters. You can add this as a custom topic.</div>`;
+ box.innerHTML=activityChapterMatches[kind].length?activityChapterMatches[kind].map((l,i)=>`<button type="button" class="weekly-plan-suggestion" role="option" onmousedown="event.preventDefault()" onclick="chooseActivitySuggestion('${kind}',${i})"><strong>${escapeHtml(l.title)}</strong><small>${escapeHtml(l.subject)}</small></button>`).join(""):`<div class="weekly-plan-no-match"><span>No matching catalogue chapters.</span><button type="button" class="custom-topic-suggestion-action" onclick="addTypedTopicFromSuggestion('${kind}')">＋ Add “${escapeHtml(input.value.trim())}” as a custom topic</button></div>`;
  box.hidden=false;
+}
+function addTypedTopicFromSuggestion(kind){
+ const input=document.getElementById(kind==="test"?"testName":"revisionTopic");
+ if(!input||!input.value.trim()){input?.focus();return}
+ if(kind==="test"){
+  addCustomActivityChapter("test");
+ }else{
+  const panel=document.getElementById("revisionCustomTopicPanel");
+  if(panel){panel.hidden=false;panel.scrollIntoView({behavior:"smooth",block:"nearest"});}
+  const xp=document.getElementById("revisionCustomXp");
+  if(xp){xp.focus({preventScroll:true});}
+ }
 }
 function chooseActivitySuggestion(kind,index){
  const item=activityChapterMatches[kind]?.[index];if(!item)return;
