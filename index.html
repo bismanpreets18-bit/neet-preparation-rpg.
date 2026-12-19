@@ -413,24 +413,133 @@ html {
 @media(max-width:480px){.syllabus-chapter-grid{grid-template-columns:1fr}.syllabus-detail-title h2{font-size:20px}}
 
 
-/* Interactive progress graphs — matching the bright frosted-glass workspace */
+/* Lightweight date-based progress chart */
 .overall-progress-tile{width:100%;display:flex;align-items:center;gap:14px;text-align:left;margin:2px 0 12px;padding:16px 18px;border-radius:18px;color:#38264f;background:linear-gradient(115deg,rgba(255,255,255,.88),rgba(229,220,255,.78) 52%,rgba(218,235,255,.82));border:1px solid rgba(255,255,255,.96);box-shadow:0 8px 22px rgba(91,66,138,.09),inset 0 1px 0 #fff}
-.overall-progress-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#a978ed,#7e9de9);color:white;font-size:23px;box-shadow:0 5px 13px rgba(123,91,190,.2)}
+.overall-progress-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#a978ed,#7e9de9);color:white;font-size:23px}
 .overall-progress-copy{display:flex;flex:1;flex-direction:column;gap:4px}.overall-progress-copy strong{font-size:15px}.overall-progress-copy small,.overall-progress-action{font-size:11px;color:#716080}.overall-progress-action{font-weight:800;white-space:nowrap}
-.progress-subject{cursor:pointer;text-align:left;color:#392650;border:1px solid rgba(255,255,255,.94);background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(230,222,255,.7));box-shadow:0 6px 17px rgba(91,66,138,.07);transition:transform .15s ease,box-shadow .15s ease}
-.progress-subject:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(91,66,138,.12)}.progress-subject strong{color:#392650}.progress-subject span{color:#756687}.progress-subject .bar{background:rgba(120,96,150,.15)}.progress-subject small{display:block;margin-top:8px;color:#8267a5;font-size:10px;font-weight:750}
-.progress-graph-modal{display:none;position:fixed;z-index:1000;inset:0;padding:22px;background:rgba(37,24,62,.48);align-items:center;justify-content:center}
-.progress-graph-modal.open{display:flex}.progress-graph-card{position:relative;contain:layout paint;width:min(620px,100%);max-height:min(88vh,760px);overflow:auto;overscroll-behavior:contain;padding:26px;border-radius:25px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(239,231,255,.94) 58%,rgba(224,238,255,.94));border:1px solid rgba(255,255,255,.98);box-shadow:0 25px 70px rgba(54,32,91,.25),inset 0 1px 0 #fff;color:#38264f}
+.progress-subject{cursor:pointer;text-align:left;color:#392650;border:1px solid rgba(255,255,255,.94);background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(230,222,255,.7));box-shadow:0 6px 17px rgba(91,66,138,.07);transition:box-shadow .15s ease}.progress-subject:hover{box-shadow:0 9px 18px rgba(91,66,138,.11)}.progress-subject strong{color:#392650}.progress-subject span{color:#756687}.progress-subject .bar{background:rgba(120,96,150,.15)}.progress-subject small{display:block;margin-top:8px;color:#8267a5;font-size:10px;font-weight:750}
+.progress-graph-modal{display:none;position:fixed;z-index:1000;inset:0;padding:22px;background:rgba(37,24,62,.22);align-items:center;justify-content:center}
+.progress-graph-modal.open{display:flex}.progress-graph-card{position:relative;width:min(700px,100%);max-height:88vh;overflow:auto;padding:26px;border-radius:25px;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(239,231,255,.97) 58%,rgba(224,238,255,.97));border:1px solid rgba(255,255,255,.98);box-shadow:0 20px 48px rgba(54,32,91,.2),inset 0 1px 0 #fff;color:#38264f}
 .progress-graph-close{position:absolute;right:17px;top:17px;min-height:34px;padding:5px 10px;background:rgba(255,255,255,.8);color:#5a4672;border:1px solid rgba(137,111,174,.18)}
 .graph-eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:900;color:#9672c4}.progress-graph-card h2{margin:7px 42px 5px 0;font-size:25px;color:#38264f}.graph-subtitle{margin:0;color:#766687;font-size:12px;line-height:1.5}
-.graph-summary{display:flex;align-items:center;gap:22px;margin:22px 0 18px;padding:18px;border-radius:19px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.94)}
-.graph-ring{width:124px;height:124px;flex:0 0 124px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#9168dc var(--progress),rgba(143,119,174,.14) 0);box-shadow:0 5px 16px rgba(107,79,157,.12)}
-.graph-ring>div{width:91px;height:91px;border-radius:50%;background:linear-gradient(145deg,#fff,#f1eaff);display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:inset 0 1px 3px rgba(88,62,130,.08)}
-.graph-ring strong{font-size:25px;color:#50336e}.graph-ring small{font-size:10px;color:#88759a}.graph-stat-copy{display:flex;flex-direction:column;gap:5px}.graph-stat-copy strong{font-size:25px;color:#493064}.graph-stat-copy span{font-size:12px;color:#716080}.graph-stat-copy small{font-size:11px;color:#8b7a9b}
-.graph-divider{height:1px;background:rgba(129,101,163,.17);margin:18px 0}.progress-graph-card h3{font-size:14px;margin:0 0 15px;color:#50366c}.graph-bars{display:flex;flex-direction:column;gap:15px}.graph-row-label{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px;font-size:11px;color:#655276}.graph-row-label strong{white-space:nowrap;color:#5b3f7b}.graph-track{height:11px;border-radius:20px;background:rgba(133,111,158,.14);overflow:hidden}.graph-track i{display:block;height:100%;border-radius:20px;background:var(--graph-tone)}
-.graph-footnote{margin:19px 0 0;padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.55);color:#7b6a8d;font-size:10px;line-height:1.5}
+.graph-range{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:20px 0 14px;padding:13px;border-radius:15px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.9)}.graph-range label{display:flex;flex-direction:column;gap:5px;color:#766687;font-size:10px;font-weight:750}.graph-range input{min-height:35px;padding:6px 9px;border:1px solid rgba(133,105,171,.2);border-radius:9px;background:rgba(255,255,255,.86);color:#493064;font:inherit}
+.graph-summary-line{display:flex;align-items:center;gap:8px;margin:12px 0 10px;color:#655276;font-size:12px}.graph-summary-line strong{font-size:20px;color:#493064}.graph-chart-wrap{padding:12px 10px 8px;border-radius:17px;background:rgba(255,255,255,.64);border:1px solid rgba(255,255,255,.95)}.progress-line-chart{display:block;width:100%;height:auto;overflow:visible}.graph-axis-label{fill:#8a7b98;font-size:10px}.graph-grid-line{stroke:rgba(130,108,158,.15);stroke-width:1}.graph-line{fill:none;stroke:#8964d8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.graph-area{fill:rgba(137,100,216,.10)}.graph-point{fill:#fff;stroke:#8964d8;stroke-width:2}.graph-empty{padding:35px 12px;text-align:center;color:#82718f;font-size:12px}.graph-footnote{margin:13px 0 0;padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.55);color:#7b6a8d;font-size:10px;line-height:1.5}
 body.graph-modal-open{overflow:hidden}
-@media(max-width:520px){.progress-graph-modal{padding:12px}.progress-graph-card{padding:20px 16px;border-radius:20px}.graph-summary{gap:14px;padding:13px}.graph-ring{width:104px;height:104px;flex-basis:104px}.graph-ring>div{width:77px;height:77px}.graph-ring strong{font-size:21px}.graph-stat-copy strong{font-size:21px}.overall-progress-action{font-size:10px}}
+@media(max-width:520px){.progress-graph-modal{padding:10px}.progress-graph-card{padding:20px 15px;border-radius:20px}.graph-range{gap:8px}.graph-range label{flex:1;min-width:120px}.graph-range input{width:100%}}
+
+
+
+/* Lightweight weekly personal planner */
+.weekly-plan-form{display:grid;grid-template-columns:150px 190px minmax(180px,1fr) auto;gap:10px;align-items:end;margin:16px 0}
+.weekly-plan-form .field{min-width:0}.weekly-plan-form label{display:block;font-size:11px;font-weight:800;color:#665477;margin-bottom:6px}
+.weekly-plan-form input,.weekly-plan-form select{width:100%;min-width:0}
+.weekly-plan-summary{font-size:12px;color:#756687;margin:10px 0}
+.weekly-plan-group{margin:12px 0;padding:12px;border:1px solid rgba(255,255,255,.78);border-radius:15px;background:rgba(255,255,255,.35)}
+.weekly-plan-group h3{font-size:12px;margin:0 0 8px;color:#62467e}
+.weekly-plan-item{display:flex;align-items:center;gap:10px;padding:9px 10px;margin-top:6px;border-radius:11px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.72)}
+.weekly-plan-item input[type=checkbox]{width:17px;height:17px;accent-color:#8762ce;flex:0 0 auto}
+.weekly-plan-item .plan-copy{flex:1;min-width:0}.weekly-plan-item strong{display:block;font-size:12px;color:#49345f}.weekly-plan-item small{font-size:10px;color:#88769a}
+.weekly-plan-item.is-done .plan-copy strong{text-decoration:line-through;opacity:.65}
+.weekly-plan-remove{border:0;background:transparent;color:#927fa5;padding:5px 7px;font-size:17px;cursor:pointer}
+@media(max-width:760px){.weekly-plan-form{grid-template-columns:1fr 1fr}.weekly-plan-name{grid-column:1/-1}.weekly-plan-form>button{grid-column:1/-1}}
+@media(max-width:430px){.weekly-plan-form{grid-template-columns:1fr}.weekly-plan-name,.weekly-plan-form>button{grid-column:auto}}
+
+/* Readable chapter autocomplete input */
+.weekly-plan-form #planName{background:rgba(255,255,255,.94);color:#35264a;border:1px solid rgba(145,115,185,.38);font-weight:600}
+.weekly-plan-form #planName::placeholder{color:#887b98;font-weight:450}
+.weekly-plan-form #planName:focus{outline:none;border-color:#9b78d5;box-shadow:0 0 0 3px rgba(150,108,220,.15)}
+
+
+/* Filter-as-you-type syllabus chapter picker */
+.weekly-plan-autocomplete{position:relative;width:100%;min-width:0}
+.weekly-plan-autocomplete #planName{width:100%;box-sizing:border-box;background:rgba(255,255,255,.96);color:#35264a}
+.weekly-plan-suggestions{position:absolute;z-index:50;top:calc(100% + 6px);left:0;right:0;max-height:260px;overflow-y:auto;padding:6px;border:1px solid rgba(139,105,190,.28);border-radius:13px;background:rgba(255,255,255,.98);box-shadow:0 12px 30px rgba(65,42,100,.16)}
+.weekly-plan-suggestions[hidden]{display:none}
+.weekly-plan-suggestion{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer;color:#38284c}
+.weekly-plan-suggestion:hover,.weekly-plan-suggestion:focus{background:#eee7fb;outline:none}
+.weekly-plan-suggestion strong{font-size:12px;font-weight:650}
+.weekly-plan-suggestion small{font-size:10px;color:#82728f;white-space:nowrap}
+.weekly-plan-no-match{padding:12px;color:#776b84;font-size:12px}
+
+/* Test/revision autocomplete and four-part activity archive */
+.activity-autocomplete{position:relative;width:100%;min-width:0}
+.activity-autocomplete input{width:100%}
+.activity-autocomplete .weekly-plan-suggestions{z-index:80}
+.activity-selected-chapters{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;min-height:28px}.activity-chapter-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid rgba(145,115,185,.25);border-radius:999px;background:rgba(151,116,205,.10);font-size:12px}.activity-chapter-chip button{border:0;background:transparent;padding:0;color:inherit;font-size:15px;line-height:1;cursor:pointer}.activity-chapter-chip small{opacity:.7}
+#revisionSummary{width:100%;min-height:118px;resize:vertical;padding:11px 12px;border:1px solid rgba(145,115,185,.25);border-radius:12px;background:rgba(255,255,255,.82);color:#35264a;font:inherit;font-size:14px;line-height:1.55}
+#revisionSummary:focus{outline:none;border-color:#a783e1;box-shadow:0 0 0 3px rgba(150,108,220,.13)}
+.history-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;align-items:start}
+.history-overall-panel,.history-subpanel{min-width:0}
+.history-block-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.history-block-heading h3{margin:0;color:#38244f;font-size:15px}
+.history-block-heading p{margin:5px 0 0}
+.history-count{flex:0 0 auto;padding:5px 9px;border-radius:999px;background:rgba(151,119,194,.12);color:#5c4676;font-size:11px;font-weight:800}
+.history-subpanel{padding:17px}
+.history-subpanel .history-item{align-items:flex-start;flex-direction:column;gap:6px;font-size:12px}
+.history-subpanel .history-item>strong{align-self:flex-end}
+.history-subpanel .history-item button{font-size:11px}
+.history-note-preview{margin:7px 0 0;padding:9px 10px;border-radius:10px;background:rgba(235,227,249,.65);color:#57466b;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.history-note-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.history-note-actions button{min-height:30px;padding:5px 9px;font-size:11px}
+.history-meta{font-size:12px;color:#665777;line-height:1.55;margin-top:4px}
+.custom-topic-panel{margin-top:10px;padding:12px;border:1px solid rgba(145,115,185,.25);border-radius:12px;background:rgba(255,255,255,.55)}.custom-topic-panel label{display:block;font-size:12px;margin-bottom:6px}.custom-topic-panel input{max-width:140px;margin-right:8px}.history-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;border:0;background:transparent;color:#38244f;padding:0;cursor:pointer}.history-toggle strong{display:block;font-size:15px}.history-toggle small{display:block;margin-top:5px;color:#766782;font-size:12px;font-weight:400}.history-toggle-right{display:flex;align-items:center;gap:10px;font-size:20px}.history-note-editor{width:100%;min-height:120px;margin-top:8px;padding:10px;border:1px solid #cbb8e5;border-radius:10px;font:inherit;color:#35264a;background:#fff}.history-note-editor-actions{display:flex;gap:7px;margin-top:7px;flex-wrap:wrap}
+@media(max-width:1050px){.history-grid{grid-template-columns:1fr 1fr}.history-subpanel:last-child{grid-column:1/-1}}
+@media(max-width:700px){.history-grid{grid-template-columns:1fr}.history-subpanel:last-child{grid-column:auto}}
+
+
+/* Separate Test and Revision workspaces */
+.activity-entry-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  align-items:start;
+}
+.activity-session-panel{
+  min-width:0;
+  margin:0;
+  padding:20px;
+  border:1px solid rgba(255,255,255,.88);
+  background:linear-gradient(150deg,rgba(255,255,255,.78),rgba(239,229,255,.66) 58%,rgba(226,239,255,.68));
+  box-shadow:0 10px 28px rgba(91,66,138,.09),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.test-session-panel{border-top:4px solid #8b69df}
+.revision-session-panel{border-top:4px solid #55a995}
+.activity-session-heading{
+  display:flex;align-items:center;gap:12px;
+  padding-bottom:14px;margin-bottom:16px;
+  border-bottom:1px solid rgba(119,91,157,.18);
+}
+.activity-session-heading h3{margin:0;color:#38244f;font-size:18px}
+.activity-session-heading p{margin:5px 0 0;color:#665777;font-size:12px;line-height:1.45}
+.activity-session-icon{
+  flex:0 0 42px;width:42px;height:42px;border-radius:13px;
+  display:grid;place-items:center;font-size:20px;
+  background:rgba(151,119,220,.15);
+}
+.revision-session-panel .activity-session-icon{background:rgba(83,169,149,.15)}
+@media(max-width:900px){
+  .activity-entry-grid{grid-template-columns:1fr}
+}
+
+/* Your Workspace: scroll the sidebar navigation itself, not the page. */
+@media(min-width:901px){
+  nav{
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior-y:contain;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(128,91,178,.48) transparent;
+    padding:7px 5px 10px 0!important;
+  }
+  nav::-webkit-scrollbar{width:6px}
+  nav::-webkit-scrollbar-track{background:transparent}
+  nav::-webkit-scrollbar-thumb{background:rgba(128,91,178,.38);border-radius:20px}
+  nav button{flex:0 0 auto}
+}
+@media(max-width:900px){
+  nav{overflow-x:auto!important;overflow-y:hidden!important}
+}
 
 </style>
 </head>
@@ -499,29 +608,45 @@ body.graph-modal-open{overflow:hidden}
     <div class="row" style="margin-top:14px"><button onclick="saveTargets()">Save target changes</button><button class="secondary" onclick="addCustomTarget()">+ Add custom target</button><button class="secondary" onclick="completeWeeklyBonus()">Claim weekly bonus (+100 XP)</button></div>
     <p class="small" id="targetMessage">Weekly bonus is available once all targets are completed.</p>
   </div>
+  <div class="panel weekly-planner-panel">
+    <div class="section-head"><div><h2 style="margin:0">My chapter, revision & test plan</h2><div class="small">Build your own plan for this week. Add only what you realistically intend to complete.</div></div><span class="small">Saved by week</span></div>
+    <div class="weekly-plan-form">
+      <div class="field"><label for="planType">Plan item</label><select id="planType"><option value="Chapter">Chapter</option><option value="Revision">Revision</option><option value="Test">Test</option></select></div>
+      <div class="field"><label for="planSubject">Subject</label><select id="planSubject" onchange="suggestWeeklyPlanSubject()"><option value="All subjects">All subjects</option><option>Biology</option><option>Physics</option><option>Physical Chemistry</option><option>Organic Chemistry</option><option>Inorganic Chemistry</option></select></div>
+      <div class="field weekly-plan-name"><label for="planName">Chapter / topic / test name</label><div class="weekly-plan-autocomplete"><input id="planName" autocomplete="off" placeholder="Type a few letters to find a chapter…" oninput="suggestWeeklyPlanSubject()" onfocus="suggestWeeklyPlanSubject()" aria-autocomplete="list" aria-controls="weeklyPlanSuggestions"><div id="weeklyPlanSuggestions" class="weekly-plan-suggestions" role="listbox" hidden></div></div></div>
+      <button type="button" onclick="addWeeklyPlanItem()">+ Add to this week</button>
+    </div>
+    <div class="weekly-plan-summary" id="weeklyPlanSummary"></div>
+    <div id="weeklyPlanList"></div>
+    <p class="small" style="margin-bottom:0">Tick an item when you finish it. Your plan is separate from lecture XP and does not award XP automatically.</p>
+  </div>
   <div class="panel"><h3 style="margin-top:0">How weekly ranking works</h3><p class="small">Target completion contributes 70% of your score. Test performance contributes 30% once you record a test. If no test is recorded, the score is provisional and missing tests are not treated as zero.</p><div class="statline"><span>0–39 · Bronze</span><strong>40–54 · Silver</strong></div><div class="statline"><span>55–69 · Gold</span><strong>70–84 · Platinum</strong></div><div class="statline"><span>85–94 · Diamond</span><strong>95–100 · NEET Legend</strong></div></div>
 </section>
 
 <section id="tests" class="view">
-  <div class="section-head"><h2>Tests & revision</h2><span class="small">Record your learning, not just your hours.</span></div>
-  <div class="panel">
-    <h3 style="margin-top:0">Log a test</h3>
+  <div class="section-head"><h2>Tests & revision</h2><span class="small">Choose a separate workspace for each activity.</span></div>
+  <div class="activity-entry-grid">
+  <div class="panel activity-session-panel test-session-panel">
+    <div class="activity-session-heading"><span class="activity-session-icon">✍</span><div><h3>Test session</h3><p>Record a test, its chapters and your score.</p></div></div>
     <div class="formgrid">
-      <div class="field"><label>Test name</label><input id="testName" placeholder="e.g. Laws of Motion test"></div>
+      <div class="field"><label>Find a chapter or topic to include</label><div class="activity-autocomplete"><input id="testName" autocomplete="off" placeholder="Type a chapter or topic (3+ letters)…" oninput="populateActivitySuggestions('test')" onfocus="populateActivitySuggestions('test')" onkeydown="handleActivityInputKey(event,'test')" aria-autocomplete="list" aria-controls="testSuggestions"><div id="testSuggestions" class="weekly-plan-suggestions" role="listbox" hidden></div></div><button type="button" class="secondary" style="margin-top:7px" onclick="addCustomActivityChapter('test')">+ Add typed chapter / custom topic</button><div id="testSelectedChapters" class="activity-selected-chapters"><span class="small">No chapters added yet.</span></div></div>
+      <div class="field"><label>Subject filter</label><select id="testSubject" onchange="populateActivitySuggestions('test')"><option>All subjects</option><option>Physics</option><option>Biology</option><option>Physical Chemistry</option><option>Organic Chemistry</option><option>Inorganic Chemistry</option></select></div>
       <div class="field"><label>Test type</label><select id="testType"><option>Chapter test</option><option>Unit test</option><option>Full mock test</option></select></div>
       <div class="field"><label>Marks obtained (%)</label><input id="testMarks" type="number" min="0" max="100" placeholder="e.g. 78"></div>
     </div>
     <div class="row" style="margin-top:14px"><button onclick="logTest()">Save test (+10 attempt XP + performance XP)</button></div>
     <p class="small">Enter your percentage score from 0 to 100. Test attempt XP is +10, with up to +10 additional XP for performance.</p>
   </div>
-  <div class="panel">
-    <h3 style="margin-top:0">Log a revision session</h3>
+  <div class="panel activity-session-panel revision-session-panel">
+    <div class="activity-session-heading"><span class="activity-session-icon">📖</span><div><h3>Revision session</h3><p>Track the chapters and topics you revised.</p></div></div>
     <div class="formgrid">
-      <div class="field"><label>Topic / chapter revised</label><input id="revisionTopic" placeholder="e.g. Cell Structure"></div>
-      <div class="field"><label>Subject</label><select id="revisionSubject"><option>Physics</option><option>Biology</option><option>Physical Chemistry</option><option>Organic Chemistry</option><option>Inorganic Chemistry</option></select></div>
+      <div class="field"><label>Find a chapter or topic to revise</label><div class="activity-autocomplete"><input id="revisionTopic" autocomplete="off" placeholder="Type a chapter or topic (3+ letters)…" oninput="populateActivitySuggestions('revision')" onfocus="populateActivitySuggestions('revision')" onkeydown="handleActivityInputKey(event,'revision')" aria-autocomplete="list" aria-controls="revisionSuggestions"><div id="revisionSuggestions" class="weekly-plan-suggestions" role="listbox" hidden></div></div><button type="button" class="secondary" style="margin-top:7px" onclick="toggleCustomRevisionTopic()">+ Add a custom topic</button><div id="revisionCustomTopicPanel" class="custom-topic-panel" hidden><label for="revisionCustomXp">Custom topic XP (ask ChatGPT for a suggested value, then enter it here)</label><input id="revisionCustomXp" type="number" min="1" max="100" value="10"><p class="small">Catalogue topics earn 10–50 XP automatically according to the matching lecture length. Custom topics use the XP you enter (1–100).</p><button type="button" onclick="addCustomActivityChapter('revision')">Add topic with this XP</button></div><div id="revisionSelectedChapters" class="activity-selected-chapters"><span class="small">No chapters added yet.</span></div></div>
+      <div class="field"><label>Subject filter</label><select id="revisionSubject" onchange="populateActivitySuggestions('revision')"><option>All subjects</option><option>Physics</option><option>Biology</option><option>Physical Chemistry</option><option>Organic Chemistry</option><option>Inorganic Chemistry</option></select></div>
       <div class="field"><label>Revision type</label><select id="revisionType"><option>Chapter revision</option><option>Unit revision</option><option>Formula / NCERT revision</option></select></div>
     </div>
-    <div class="row" style="margin-top:14px"><button onclick="logRevision()">Complete revision (+15 XP)</button></div>
+    <div class="field" style="margin-top:13px"><label for="revisionSummary">Revision summary / important notes</label><textarea id="revisionSummary" rows="5" placeholder="What did you study? Key concepts, formulas, NCERT points, mistakes to revisit…"></textarea></div>
+    <div class="row" style="margin-top:14px"><button onclick="logRevision()">Save revision session</button></div>
+  </div>
   </div>
   <div class="panel"><h3 style="margin-top:0">Study planning reminder</h3><p class="small">Your daily maximum is 7–8 hours. A practical starting split is about 4 hours of lectures, 1.5 hours of MCQs, 1 hour of revision and 30 minutes of test analysis. Keep breaks outside those study hours and adjust on test days.</p></div>
 </section>
@@ -529,7 +654,12 @@ body.graph-modal-open{overflow:hidden}
 <section id="history" class="view">
   <div class="section-head"><h2>Activity history</h2><span class="small">Your complete XP audit log</span></div>
   <div class="notice">Every XP change is recorded here. This history is also used to calculate lifetime XP and audit corrections, so do not manually edit or delete its entries.</div>
-  <div class="panel" style="margin-top:14px"><div id="historyList"></div></div>
+  <div class="panel history-overall-panel" style="margin-top:14px"><button type="button" class="history-toggle" id="overallHistoryToggle" aria-expanded="false" onclick="toggleOverallHistory()"><span><strong>Overall Activity History</strong><small>Click to view every activity, newest first.</small></span><span class="history-toggle-right"><span class="history-count" id="overallHistoryCount">0 records</span><span id="overallHistoryChevron">＋</span></span></button><div id="historyList" hidden></div></div>
+  <div class="history-grid">
+    <div class="panel history-subpanel"><div class="history-block-heading"><div><h3>Lecture Completion History</h3><p class="small">Completed lectures and XP earned.</p></div><span class="history-count" id="lectureHistoryCount">0</span></div><div id="lectureHistoryList"></div></div>
+    <div class="panel history-subpanel"><div class="history-block-heading"><div><h3>Test History</h3><p class="small">Scores and test details.</p></div><span class="history-count" id="testHistoryCount">0</span></div><div id="testHistoryList"></div></div>
+    <div class="panel history-subpanel"><div class="history-block-heading"><div><h3>Revision History</h3><p class="small">Saved summaries and revision notes.</p></div><span class="history-count" id="revisionHistoryCount">0</span></div><div id="revisionHistoryList"></div></div>
+  </div>
 </section>
 
 <section id="drive" class="view">
@@ -593,6 +723,92 @@ const subjects=Object.keys(DATA);
 const lectures=[];
 for(const subject of subjects) DATA[subject].forEach((v,i)=>lectures.push({id:subject+"-"+i,subject,title:v[0],duration:v[1],seconds:toSeconds(v[1])}));
 const totalSeconds=lectures.reduce((a,l)=>a+l.seconds,0);
+// Fast, filtered autocomplete across the complete lecture catalogue.
+let weeklyPlanMatches=[];
+function populateWeeklyPlanSuggestions(){
+ const box=document.getElementById("weeklyPlanSuggestions");
+ if(!box)return;
+ const query=(document.getElementById("planName")?.value||"").trim().toLocaleLowerCase();
+ const subject=document.getElementById("planSubject")?.value||"All subjects";
+ // Keep the suggestion panel closed until the user has entered at least 3 characters.
+ if(query.length<3){weeklyPlanMatches=[];box.innerHTML="";box.hidden=true;return}
+ const matches=lectures.filter(l=>(subject==="All subjects"||l.subject===subject)
+  &&l.title.toLocaleLowerCase().includes(query));
+ weeklyPlanMatches=matches.slice(0,12);
+ box.innerHTML=weeklyPlanMatches.length?weeklyPlanMatches.map((l,i)=>
+  `<button type="button" class="weekly-plan-suggestion" role="option" onmousedown="event.preventDefault()" onclick="chooseWeeklyPlanSuggestion(${i})"><strong>${escapeHtml(l.title)}</strong><small>${escapeHtml(l.subject)}</small></button>`
+ ).join(""):`<div class="weekly-plan-no-match">${query?"No matching chapters. You can still add a custom topic.":"No chapters found for this subject."}</div>`;
+ box.hidden=false;
+}
+function suggestWeeklyPlanSubject(){populateWeeklyPlanSuggestions()}
+function chooseWeeklyPlanSuggestion(index){
+ const item=weeklyPlanMatches[index];
+ if(!item)return;
+ document.getElementById("planName").value=item.title;
+ document.getElementById("planSubject").value=item.subject;
+ document.getElementById("weeklyPlanSuggestions").hidden=true;
+}
+function hideWeeklyPlanSuggestions(){
+ const box=document.getElementById("weeklyPlanSuggestions");
+ if(box)box.hidden=true;
+}
+
+// Multi-chapter sessions: one test/revision record can contain many chapters.
+let activityChapterMatches={test:[],revision:[]};
+let selectedActivityChapters={test:[],revision:[]};
+function renderSelectedActivityChapters(kind){
+ const box=document.getElementById(kind+"SelectedChapters");if(!box)return;
+ const items=selectedActivityChapters[kind];
+ box.innerHTML=items.length?items.map((item,i)=>`<span class="activity-chapter-chip"><span>${escapeHtml(item.title)} <small>· ${escapeHtml(item.subject||"Subject not specified")}${kind==="revision"?" · "+(Number(item.xp)||10)+" XP":""}</small></span><button type="button" aria-label="Remove ${escapeHtml(item.title)}" onclick="removeActivityChapter('${kind}',${i})">×</button></span>`).join(""):'<span class="small">No chapters added yet. Choose suggestions or add a custom topic.</span>';
+}
+function addActivityChapter(kind,item){
+ if(!item||!item.title)return;
+ const exists=selectedActivityChapters[kind].some(x=>x.title.toLowerCase()===item.title.toLowerCase()&&x.subject===item.subject);
+ if(exists){alert("That chapter is already in this session.");return}
+ selectedActivityChapters[kind].push({title:item.title.trim(),subject:item.subject||"Subject not specified",xp:Math.max(0,Number(item.xp)||0),custom:!!item.custom});
+ const input=document.getElementById(kind==="test"?"testName":"revisionTopic");if(input)input.value="";
+ const box=document.getElementById(kind+"Suggestions");if(box)box.hidden=true;
+ renderSelectedActivityChapters(kind);
+}
+function removeActivityChapter(kind,index){selectedActivityChapters[kind].splice(index,1);renderSelectedActivityChapters(kind)}
+function addCustomActivityChapter(kind){
+ const input=document.getElementById(kind==="test"?"testName":"revisionTopic");
+ const subject=document.getElementById(kind==="test"?"testSubject":"revisionSubject").value;
+ const title=input.value.trim();if(!title){alert("Type a chapter or topic name first.");input.focus();return}
+ if(kind==="revision"){
+  const xp=Number(document.getElementById("revisionCustomXp")?.value);
+  if(!Number.isInteger(xp)||xp<1||xp>100){alert("Choose custom revision XP from 1 to 100.");return}
+  addActivityChapter(kind,{title,subject:subject==="All subjects"?"Subject not specified":subject,xp,custom:true});
+  const panel=document.getElementById("revisionCustomTopicPanel");if(panel)panel.hidden=true;
+ }else addActivityChapter(kind,{title,subject:subject==="All subjects"?"Subject not specified":subject,xp:0,custom:true});
+}
+function populateActivitySuggestions(kind){
+ const inputId=kind==="test"?"testName":"revisionTopic";
+ const subjectId=kind==="test"?"testSubject":"revisionSubject";
+ const box=document.getElementById(kind+"Suggestions"),input=document.getElementById(inputId);
+ if(!box||!input)return;
+ const query=input.value.trim().toLocaleLowerCase(),subject=document.getElementById(subjectId)?.value||"All subjects";
+ if(query.length<3){activityChapterMatches[kind]=[];box.innerHTML="";box.hidden=true;return}
+ const matches=lectures.filter(l=>(subject==="All subjects"||l.subject===subject)&&l.title.toLocaleLowerCase().includes(query));
+ activityChapterMatches[kind]=matches.slice(0,12);
+ box.innerHTML=activityChapterMatches[kind].length?activityChapterMatches[kind].map((l,i)=>`<button type="button" class="weekly-plan-suggestion" role="option" onmousedown="event.preventDefault()" onclick="chooseActivitySuggestion('${kind}',${i})"><strong>${escapeHtml(l.title)}</strong><small>${escapeHtml(l.subject)}</small></button>`).join(""):`<div class="weekly-plan-no-match">No matching chapters. You can add this as a custom topic.</div>`;
+ box.hidden=false;
+}
+function chooseActivitySuggestion(kind,index){
+ const item=activityChapterMatches[kind]?.[index];if(!item)return;
+ const subjectId=kind==="test"?"testSubject":"revisionSubject";
+ const subjectSelect=document.getElementById(subjectId);if(subjectSelect)subjectSelect.value=item.subject;
+ addActivityChapter(kind,{title:item.title,subject:item.subject,xp:xpFor(item.seconds||0),custom:false});
+}
+function handleActivityInputKey(event,kind){
+ if(event.key!=="Enter")return;event.preventDefault();
+ const matches=activityChapterMatches[kind]||[];
+ if(matches.length){chooseActivitySuggestion(kind,0);return}
+ if(kind==="test")addCustomActivityChapter("test");else toggleCustomRevisionTopic();
+}
+function toggleCustomRevisionTopic(){const panel=document.getElementById("revisionCustomTopicPanel");if(!panel)return;panel.hidden=!panel.hidden;if(!panel.hidden)document.getElementById("revisionCustomXp")?.focus()}
+function hideActivitySuggestions(){["testSuggestions","revisionSuggestions"].forEach(id=>{const box=document.getElementById(id);if(box)box.hidden=true})}
+
 let state=loadState();
 let activeSyllabusSubject=null;
 function toSeconds(t){return t.split(":").reduce((a,n)=>a*60+Number(n),0)}
@@ -761,12 +977,107 @@ function renderSyllabus(){
   }else sections=listForSubject(group.sub);
   list.innerHTML=`<div class="syllabus-detail-top"><button type="button" class="secondary syllabus-back" onclick="backToSyllabusSubjects()">← All subjects</button><div class="syllabus-detail-title"><span class="subject-tile-icon ${group.tone}">${group.icon}</span><div><h2>${group.name}</h2><p>${done}/${all.length} chapters completed · ${pct}%</p></div></div><div class="subject-tile-bar"><i style="width:${pct}%"></i></div></div>${sections||'<div class="empty">No chapters match your search or filters.</div>'}`;
 }
+function getWeeklyPlan(){
+ const key=weekKey();
+ state.weeklyPlans=state.weeklyPlans||{};
+ if(!Array.isArray(state.weeklyPlans[key]))state.weeklyPlans[key]=[];
+ return state.weeklyPlans[key];
+}
+function addWeeklyPlanItem(){
+ const type=document.getElementById("planType").value;
+ let subject=document.getElementById("planSubject").value;
+ const name=document.getElementById("planName").value.trim();
+ if(!name){alert("Enter a chapter, revision topic or test name first.");document.getElementById("planName").focus();return}
+ if(subject==="All subjects"){
+  const match=lectures.find(l=>l.title.toLocaleLowerCase()===name.toLocaleLowerCase());
+  if(!match){alert("Choose a subject, or select a chapter from the suggestions.");document.getElementById("planSubject").focus();return}
+  subject=match.subject;
+ }
+ hideWeeklyPlanSuggestions();
+ const plan=getWeeklyPlan();
+ plan.push({id:"plan-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),type,subject,name,done:false,createdAt:new Date().toISOString()});
+ document.getElementById("planName").value="";
+ save();
+}
+function toggleWeeklyPlanItem(id,checked){
+ const item=getWeeklyPlan().find(x=>x.id===id);
+ if(!item)return;
+ item.done=!!checked;
+ save();
+}
+function removeWeeklyPlanItem(id){
+ const plan=getWeeklyPlan(),index=plan.findIndex(x=>x.id===id);
+ if(index<0)return;
+ plan.splice(index,1);
+ save();
+}
+function renderWeeklyPlan(){
+ populateWeeklyPlanSuggestions();
+ const plan=getWeeklyPlan();
+ const done=plan.filter(x=>x.done).length;
+ const summary=document.getElementById("weeklyPlanSummary");
+ const list=document.getElementById("weeklyPlanList");
+ if(!summary||!list)return;
+ summary.textContent=plan.length?`${done} of ${plan.length} planned items completed · ${Math.round(done/plan.length*100)}%`:"No items planned yet. Add your chapters, revisions and tests above.";
+ if(!plan.length){list.innerHTML='<div class="empty">Your weekly plan will appear here.</div>';return}
+ const types=["Chapter","Revision","Test"];
+ list.innerHTML=types.map(type=>{
+  const items=plan.filter(x=>x.type===type);
+  if(!items.length)return "";
+  return `<div class="weekly-plan-group"><h3>${type}s · ${items.filter(x=>x.done).length}/${items.length}</h3>${items.map(item=>`<div class="weekly-plan-item ${item.done?"is-done":""}"><input type="checkbox" aria-label="Mark ${escapeHtml(item.name)} complete" ${item.done?"checked":""} onchange="toggleWeeklyPlanItem('${item.id}',this.checked)"><div class="plan-copy"><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.subject)}</small></div><button type="button" class="weekly-plan-remove" aria-label="Remove planned item" title="Remove from plan" onclick="removeWeeklyPlanItem('${item.id}')">×</button></div>`).join("")}</div>`;
+ }).join("");
+}
 function renderWeekly(){
  let ts=getTargets(),score=weekScore();document.getElementById("weekLabel").textContent=weekDates();document.getElementById("targetScore").textContent=score.target+"%";document.getElementById("targetBar").style.width=score.target+"%";document.getElementById("testScore").textContent=score.test===null?"—":score.test+"%";document.getElementById("testScoreNote").textContent=score.test===null?"No test recorded; not counted as zero.":currentTests().length+" test(s) recorded";document.getElementById("rankCard").textContent=rankName(score.score);document.getElementById("rankExplanation").textContent=score.provisional?"Provisional: test component is waiting for a recorded test.":"Combined score: 70% targets + 30% test marks.";
  document.getElementById("targetRows").innerHTML=ts.map((t,i)=>{let done=targetDone(t);return `<div class="target-row"><div><strong>${escapeHtml(t.name)}</strong><div class="small">${Number(done.toFixed(1))} / ${Number(t.goal)||0} ${escapeHtml(t.unit||"")}</div></div><input aria-label="Target goal" type="number" min="0" value="${Number(t.goal)||0}" id="goal${i}"><input aria-label="Target completed" type="number" min="0" value="${Number(done.toFixed(1))}" id="done${i}" ${t.id==="lectures"?"disabled title='Automatically calculated from lectures completed this week'":""}></div>`}).join("");
  document.getElementById("targetMessage").textContent=state.weeklyBonus[weekKey()]?"Weekly +100 XP bonus already claimed.":"Complete all targets to unlock the +100 XP weekly bonus.";
+ renderWeeklyPlan();
 }
-function renderHistory(){let h=state.history;document.getElementById("historyList").innerHTML=h.length?h.map((x,i)=>{let undoable=!x.undone&&["daily","test","revision","weekly_bonus"].includes(x.kind);return `<div class="history-item"><div><strong>${escapeHtml(x.label)}${x.undone?" (undone)":""}</strong><div class="small">${new Date(x.date).toLocaleString()} ${x.detail?"· "+escapeHtml(x.detail):""}</div>${undoable?`<button class="secondary" style="margin-top:6px;padding:6px 10px;font-size:12px" onclick="undoActivity(${i})">Undo</button>`:""}</div><strong class="${x.delta>=0?"success":""}">${x.delta>0?"+":""}${x.delta} XP</strong></div>`}).join(""):'<div class="empty">No activity yet. Complete a lecture to earn your first XP.</div>'}
+let overallHistoryExpanded=false;
+function toggleOverallHistory(){overallHistoryExpanded=!overallHistoryExpanded;const list=document.getElementById("historyList"),btn=document.getElementById("overallHistoryToggle"),chev=document.getElementById("overallHistoryChevron");if(list)list.hidden=!overallHistoryExpanded;if(btn)btn.setAttribute("aria-expanded",String(overallHistoryExpanded));if(chev)chev.textContent=overallHistoryExpanded?"−":"＋"}
+let editingRevisionIndex=null;
+function renderHistory(){
+ const history=state.history||[];
+ const sorted=history.map((item,index)=>({item,index})).sort((a,b)=>new Date(b.item.date)-new Date(a.item.date));
+ const overall=document.getElementById("historyList");
+ const lecturesOnly=sorted.filter(x=>x.item.kind==="lecture");
+ const testsOnly=sorted.filter(x=>x.item.kind==="test");
+ const revisionsOnly=sorted.filter(x=>x.item.kind==="revision");
+ const setCount=(id,n)=>{const el=document.getElementById(id);if(el)el.textContent=n+(id==="overallHistoryCount"?" records":"")};
+ setCount("overallHistoryCount",sorted.length);setCount("lectureHistoryCount",lecturesOnly.length);setCount("testHistoryCount",testsOnly.length);setCount("revisionHistoryCount",revisionsOnly.length);
+ const renderItems=(items,mode)=>items.length?items.map(({item:x,index:i})=>{
+  const date=Number.isFinite(new Date(x.date).getTime())?new Date(x.date).toLocaleString():"Date unavailable";
+  const xp=`<strong class="${Number(x.delta)>=0?"success":""}">${Number(x.delta)>0?"+":""}${Number(x.delta)||0} XP</strong>`;
+  const undoable=!x.undone&&["daily","test","revision","weekly_bonus"].includes(x.kind);
+  let detail=x.detail?`<div class="history-meta">${escapeHtml(x.detail)}</div>`:"";
+  if(mode==="test")detail+=`<div class="history-meta">${escapeHtml(x.subject||"Subject not recorded")} · ${escapeHtml(x.testType||"Test")} · Score: ${x.mark??"—"}%</div>`;
+  if(x.kind==="revision"){
+   if(mode==="revision")detail=`<div class="history-meta">${escapeHtml(x.subject||String(x.detail||"").split(" · ")[0]||"Subject not recorded")} · ${escapeHtml(String(x.detail||"").split(" · ").slice(1).join(" · ")||"Revision")}</div>`;
+   detail+=`<div class="history-note-preview">${escapeHtml(x.summary||"No summary was added for this revision.")}</div>`;
+   if(mode==="revision")detail+=`<div class="history-note-actions"><button type="button" class="secondary" onclick="viewRevisionNotes(${i})">View full notes</button><button type="button" class="secondary" onclick="editRevisionNotes(${i})">Edit notes</button></div>${editingRevisionIndex===i?`<textarea class="history-note-editor" id="revisionEdit-${i}">${escapeHtml(x.summary||"")}</textarea><div class="history-note-editor-actions"><button type="button" onclick="saveRevisionNotes(${i})">Save notes</button><button type="button" class="secondary" onclick="cancelRevisionNotesEdit()">Cancel</button></div>`:""}`;
+  }
+  if(x.chapters?.length&&(mode==="all"||mode==="test"||mode==="revision"))detail+=`<div class="history-meta"><strong>Chapters:</strong> ${x.chapters.map(c=>escapeHtml(c.title)+(c.subject?` (${escapeHtml(c.subject)})`:"")).join(" · ")}</div>`;
+  if(mode==="lecture")detail=`<div class="history-meta">${escapeHtml(String(x.detail||"").split(" · ")[0]||"Subject not recorded")} · ${date}</div>`;
+  return `<div class="history-item"><div><strong>${escapeHtml(x.label||"Activity")}${x.undone?" (undone)":""}</strong><div class="history-meta">${date}</div>${detail}${undoable?`<button class="secondary" style="margin-top:7px;padding:6px 10px;font-size:12px" onclick="undoActivity(${i})">Undo</button>`:""}</div>${xp}</div>`;
+ }).join(""):'<div class="empty">No matching activity recorded yet.</div>';
+ if(overall){overall.innerHTML=renderItems(sorted,"all");overall.hidden=!overallHistoryExpanded;}
+ const lectureEl=document.getElementById("lectureHistoryList"),testEl=document.getElementById("testHistoryList"),revisionEl=document.getElementById("revisionHistoryList");
+ if(lectureEl)lectureEl.innerHTML=renderItems(lecturesOnly,"lecture");
+ if(testEl)testEl.innerHTML=renderItems(testsOnly,"test");
+ if(revisionEl)revisionEl.innerHTML=renderItems(revisionsOnly,"revision");
+}
+function viewRevisionNotes(index){
+ const item=state.history[index];if(!item||item.kind!=="revision")return;
+ const subject=item.subject||String(item.detail||"").split(" · ")[0]||"Subject not recorded";
+ alert(`${item.label||"Revision"}\n${subject}\n${new Date(item.date).toLocaleString()}\n\n${item.summary||"No summary was saved."}`);
+}
+function editRevisionNotes(index){
+ const item=state.history[index];if(!item||item.kind!=="revision")return;
+ editingRevisionIndex=index;renderHistory();const editor=document.getElementById("revisionEdit-"+index);if(editor){editor.focus();editor.setSelectionRange(editor.value.length,editor.value.length)}
+}
+function saveRevisionNotes(index){const item=state.history[index],editor=document.getElementById("revisionEdit-"+index);if(!item||item.kind!=="revision"||!editor)return;item.summary=editor.value.trim();editingRevisionIndex=null;save()}
+function cancelRevisionNotesEdit(){editingRevisionIndex=null;renderHistory()}
+
 function undoActivity(index){let item=state.history[index];if(!item||item.undone||!["daily","test","revision","weekly_bonus"].includes(item.kind))return;if(!confirm("Undo this action? Its XP and related weekly progress will be reversed."))return;item.undone=true;let delta=Number(item.delta)||0;if(item.kind==="daily"){let day=localDateKey(new Date(item.date));delete state.dailyClaims[day]}else if(item.kind==="weekly_bonus"){delete state.weeklyBonus[item.week||weekKey()]}else{let targetId=item.kind==="revision"?"revision":(item.testType==="Full mock test"?"mock":"chapter");let targets=state.targets[item.week]||[];let target=targets.find(t=>t.id===targetId);if(target)target.done=Math.max(0,(Number(target.done)||0)-1)}addHistory("Undo: "+item.label,-delta,"Correction · original activity retained");Object.assign(state.history[0],{kind:"undo",undoes:item.kind});save()}
 const DAILY_QUOTES=[
 "The white coat is earned one focused hour at a time.",
@@ -826,46 +1137,104 @@ function saveTargets(){let ts=getTargets();ts.forEach((t,i)=>{let g=document.get
 function resetTargets(){if(!confirm("Reset this week's targets to the suggested defaults?"))return;delete state.targets[weekKey()];save()}
 function addCustomTarget(){let name=prompt("Name your custom weekly target:");if(!name||!name.trim())return;let unit=prompt("Unit (e.g. sessions, chapters, hours):","sessions")||"units";getTargets().push({id:"custom-"+Date.now(),name:name.trim(),goal:1,done:0,unit});save()}
 function completeWeeklyBonus(){saveTargets();let ts=getTargets();if(state.weeklyBonus[weekKey()]){alert("This week's bonus has already been claimed.");return}if(!ts.length||ts.some(t=>targetDone(t)<(Number(t.goal)||0))){alert("Finish every weekly target before claiming the bonus.");return}state.weeklyBonus[weekKey()]=true;addHistory("Weekly targets completed bonus",100,"Weekly completion reward");Object.assign(state.history[0],{kind:"weekly_bonus",week:weekKey()});save()}
-function logTest(){let name=document.getElementById("testName").value.trim(),mark=Number(document.getElementById("testMarks").value),type=document.getElementById("testType").value;if(!name||document.getElementById("testMarks").value===""||!Number.isFinite(mark)||mark<0||mark>100){alert("Enter a test name and a percentage from 0 to 100.");return}let bonus=Math.round(mark/10),delta=10+bonus;state.history.unshift({date:new Date().toISOString(),label:"Test attempted: "+name,delta,detail:type+" · "+mark+"%",kind:"test",mark,week:weekKey(),testType:type});let ts=getTargets(),t=ts.find(x=>x.id==="chapter");if(type==="Full mock test")t=ts.find(x=>x.id==="mock");if(t)t.done=Math.min(Number(t.goal)||0,(Number(t.done)||0)+1);document.getElementById("testName").value="";document.getElementById("testMarks").value="";save();showView("weekly")}
-function logRevision(){let topic=document.getElementById("revisionTopic").value.trim(),subject=document.getElementById("revisionSubject").value,type=document.getElementById("revisionType").value;if(!topic){alert("Enter the topic you revised.");return}addHistory("Revision completed: "+topic,15,subject+" · "+type);Object.assign(state.history[0],{kind:"revision",week:weekKey()});let t=getTargets().find(x=>x.id==="revision");if(t)t.done=Math.min(Number(t.goal)||0,(Number(t.done)||0)+1);document.getElementById("revisionTopic").value="";save()}
+function logTest(){
+ const chapters=selectedActivityChapters.test.slice(),mark=Number(document.getElementById("testMarks").value),type=document.getElementById("testType").value;
+ if(!chapters.length||document.getElementById("testMarks").value===""||!Number.isFinite(mark)||mark<0||mark>100){alert("Add at least one chapter and enter a percentage from 0 to 100.");return}
+ const bonus=Math.round(mark/10),delta=10+bonus;
+ const chapterNames=chapters.map(x=>x.title).join(", ");
+ const subjects=[...new Set(chapters.map(x=>x.subject))];
+ state.history.unshift({date:new Date().toISOString(),label:"Test attempted: "+chapterNames,delta,detail:type+" · "+mark+"%",kind:"test",mark,week:weekKey(),testType:type,subject:subjects.length===1?subjects[0]:"Multiple subjects",chapters});
+ let ts=getTargets(),t=ts.find(x=>x.id==="chapter");if(type==="Full mock test")t=ts.find(x=>x.id==="mock");if(t)t.done=Math.min(Number(t.goal)||0,(Number(t.done)||0)+1);
+ selectedActivityChapters.test=[];renderSelectedActivityChapters("test");document.getElementById("testName").value="";document.getElementById("testMarks").value="";hideActivitySuggestions();save();showView("weekly");
+}
+function logRevision(){
+ const chapters=selectedActivityChapters.revision.slice(),type=document.getElementById("revisionType").value,summary=document.getElementById("revisionSummary").value.trim();
+ if(!chapters.length){alert("Add at least one chapter you revised.");return}
+ const subjects=[...new Set(chapters.map(x=>x.subject))],savedSubject=subjects.length===1?subjects[0]:"Multiple subjects";
+ const chapterNames=chapters.map(x=>x.title).join(", ");
+ const revisionXp=chapters.reduce((total,ch)=>total+(Number(ch.xp)||10),0);
+ addHistory("Revision completed: "+chapterNames,revisionXp,savedSubject+" · "+type+" · "+chapters.length+" topic(s)");
+ Object.assign(state.history[0],{kind:"revision",week:weekKey(),subject:savedSubject,chapters,summary,revisionXp});
+ let t=getTargets().find(x=>x.id==="revision");if(t)t.done=Math.min(Number(t.goal)||0,(Number(t.done)||0)+1);
+ selectedActivityChapters.revision=[];renderSelectedActivityChapters("revision");document.getElementById("revisionTopic").value="";document.getElementById("revisionSummary").value="";document.getElementById("revisionCustomXp").value="10";document.getElementById("revisionCustomTopicPanel").hidden=true;hideActivitySuggestions();save();
+}
 
-function openProgressGraph(subjectName){
- const allSubjects=["Physics","Biology","Physical Chemistry","Organic Chemistry","Inorganic Chemistry"];
- const counts=Object.fromEntries(allSubjects.map(name=>[name,{name,total:0,done:0,pct:0}]));
- let totalDone=0;
- for(const lecture of lectures){
-  const row=counts[lecture.subject];
-  if(!row)continue;
-  row.total++;
-  if(state.completed[lecture.id]){row.done++;totalDone++;}
+let activeProgressGraph="overall";
+function localDateInputValue(date){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return `${y}-${m}-${d}`}
+function dateFromInput(value){const parts=(value||"").split("-").map(Number);return parts.length===3?new Date(parts[0],parts[1]-1,parts[2],12):null}
+function progressEventsFor(subjectName){
+ const events=[];
+ for(const item of state.history||[]){
+  if(item.kind!=="lecture"&&item.kind!=="lecture_reversal")continue;
+  const subject=String(item.detail||"").split(" · ")[0];
+  if(subjectName!=="overall"&&subject!==subjectName)continue;
+  const date=new Date(item.date);
+  if(!Number.isFinite(date.getTime()))continue;
+  events.push({day:localDateInputValue(date),delta:item.kind==="lecture"?1:-1});
  }
- const rows=allSubjects.map(name=>{const row=counts[name];row.pct=row.total?Math.round(row.done/row.total*100):0;return row;});
- const isOverall=subjectName==="overall";
- const selected=isOverall?rows:rows.filter(row=>row.name===subjectName);
- const title=isOverall?"Overall syllabus progress":subjectName+" progress";
- const total=isOverall?lectures.length:selected.reduce((sum,row)=>sum+row.total,0);
- const done=isOverall?totalDone:selected.reduce((sum,row)=>sum+row.done,0);
- const pct=total?Math.round(done/total*100):0;
- const chartRows=isOverall?rows:selected;
- const colors=["#8e6be8","#4d9de0","#38b99a","#e59acb","#e6ad58"];
- const bars=chartRows.map((row,index)=>`<div class="graph-row"><div class="graph-row-label"><span>${row.name}</span><strong>${row.done}/${row.total} · ${row.pct}%</strong></div><div class="graph-track"><i style="width:${row.pct}%;--graph-tone:${colors[index%colors.length]}"></i></div></div>`).join("");
- document.getElementById("progressGraphContent").innerHTML=`<div class="graph-eyebrow">YOUR NEET JOURNEY</div><h2 id="progressGraphTitle">${title}</h2><p class="graph-subtitle">${isOverall?"A clear view of your completed lectures across all five playlists.":"Your completed lectures compared with the full "+subjectName+" playlist."}</p><div class="graph-summary"><div class="graph-ring" style="--progress:${pct*3.6}deg"><div><strong>${pct}%</strong><small>complete</small></div></div><div class="graph-stat-copy"><strong>${done} of ${total}</strong><span>lectures completed</span><small>${total-done} lectures remaining</small></div></div><div class="graph-divider"></div><h3>${isOverall?"Progress by subject":"Subject completion"}</h3><div class="graph-bars">${bars}</div><p class="graph-footnote">Progress updates automatically whenever you tick or untick a lecture. Your XP and completion records are unchanged.</p>`;
- const modal=document.getElementById("progressGraphModal");
- modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("graph-modal-open");
+ return events;
+}
+function renderProgressGraph(){
+ const isOverall=activeProgressGraph==="overall";
+ const title=isOverall?"Overall syllabus progress":activeProgressGraph+" progress";
+ const events=progressEventsFor(activeProgressGraph);
+ const today=new Date();today.setHours(12,0,0,0);
+ const earliest=events.length?dateFromInput(events.reduce((a,e)=>e.day<a?e.day:a,events[0].day)):new Date(today.getFullYear(),today.getMonth(),today.getDate()-29,12);
+ let startInput=document.getElementById("progressStartDate"),endInput=document.getElementById("progressEndDate");
+ // First open: create the date controls before reading their values.
+ // Previously these inputs did not exist yet, which caused a null.value error
+ // and left the modal stuck on "Loading progress…".
+ if(!startInput||!endInput){
+  const initialStart=localDateInputValue(earliest);
+  const initialEnd=localDateInputValue(today);
+  document.getElementById("progressGraphContent").innerHTML=
+   `<div class="graph-eyebrow">YOUR NEET JOURNEY</div><h2 id="progressGraphTitle">${title}</h2><p class="graph-subtitle">See how your completed lecture count changes over time. Choose any date range below.</p><div class="graph-range"><label>From date<input id="progressStartDate" type="date" value="${initialStart}" onchange="renderProgressGraph()"></label><label>To date<input id="progressEndDate" type="date" value="${initialEnd}" onchange="renderProgressGraph()"></label></div>`;
+  startInput=document.getElementById("progressStartDate");
+  endInput=document.getElementById("progressEndDate");
+ }
+ if(!startInput.value)startInput.value=localDateInputValue(earliest);
+ if(!endInput.value)endInput.value=localDateInputValue(today);
+ let from=dateFromInput(startInput.value),to=dateFromInput(endInput.value);
+ if(!from||!to||from>to){document.getElementById("progressGraphContent").innerHTML=`<div class="graph-eyebrow">YOUR NEET JOURNEY</div><h2 id="progressGraphTitle">${title}</h2><p class="graph-empty">Please choose a valid date range. The start date must be on or before the end date.</p>`;return}
+ const start=localDateInputValue(from),end=localDateInputValue(to);
+ const netByDay=Object.create(null);
+ for(const event of events)netByDay[event.day]=(netByDay[event.day]||0)+event.delta;
+ let cumulative=0;
+ for(const day of Object.keys(netByDay))if(day<start)cumulative+=netByDay[day];
+ const span=Math.max(1,Math.round((to-from)/86400000)+1);
+ const bucketSize=Math.max(1,Math.ceil(span/90));
+ const points=[];
+ for(let offset=0;offset<span;offset++){
+  const dayDate=new Date(from);dayDate.setDate(from.getDate()+offset);
+  const day=localDateInputValue(dayDate);
+  cumulative+=netByDay[day]||0;
+  if(offset%bucketSize===0||offset===span-1)points.push({day,value:Math.max(0,cumulative)});
+ }
+ const maxValue=Math.max(1,...points.map(p=>p.value));
+ const W=620,H=230,L=42,R=14,T=15,B=34,plotW=W-L-R,plotH=H-T-B;
+ const coords=points.map((p,i)=>({x:L+(points.length===1?plotW/2:i/(points.length-1)*plotW),y:T+plotH-(p.value/maxValue)*plotH,value:p.value,day:p.day}));
+ const path=coords.map((p,i)=>(i?"L":"M")+p.x.toFixed(1)+" "+p.y.toFixed(1)).join(" ");
+ const area=path+` L ${coords[coords.length-1].x.toFixed(1)} ${(T+plotH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(T+plotH).toFixed(1)} Z`;
+ const grid=[0,.5,1].map(f=>{const y=T+plotH*(1-f);return `<line class="graph-grid-line" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/><text class="graph-axis-label" x="${L-10}" y="${y+3}" text-anchor="end">${Math.round(maxValue*f)}</text>`}).join("");
+ const labels=[coords[0],coords[Math.floor((coords.length-1)/2)],coords[coords.length-1]].map((p,i)=>`<text class="graph-axis-label" x="${p.x}" y="${H-8}" text-anchor="${i===0?"start":i===2?"end":"middle"}">${p.day.slice(5).replace("-","/")}</text>`).join("");
+ const count=points.length?points[points.length-1].value:0;
+ const svg=`<svg class="progress-line-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative completed lectures over time">${grid}<path class="graph-area" d="${area}"/><path class="graph-line" d="${path}"/>${coords.length<=90?coords.map(p=>`<circle class="graph-point" cx="${p.x}" cy="${p.y}" r="2.8"/>`).join(""):""}${labels}</svg>`;
+ document.getElementById("progressGraphContent").innerHTML=`<div class="graph-eyebrow">YOUR NEET JOURNEY</div><h2 id="progressGraphTitle">${title}</h2><p class="graph-subtitle">See how your completed lecture count changes over time. Choose any date range below.</p><div class="graph-range"><label>From date<input id="progressStartDate" type="date" value="${start}" onchange="renderProgressGraph()"></label><label>To date<input id="progressEndDate" type="date" value="${end}" onchange="renderProgressGraph()"></label></div><div class="graph-summary-line"><strong>${count}</strong><span>net lectures completed by ${end}</span></div><div class="graph-chart-wrap">${events.length?svg:'<div class="graph-empty">Your lecture activity will appear here once you start completing lectures.</div>'}</div><p class="graph-footnote">Each completed lecture moves the line up; unticking a lecture moves it down. The chart uses your saved lecture activity and does not change XP or progress records.</p>`;
+}
+function openProgressGraph(subjectName){
+ activeProgressGraph=subjectName||"overall";
+ document.getElementById("progressGraphContent").innerHTML=`<div class="graph-eyebrow">YOUR NEET JOURNEY</div><h2 id="progressGraphTitle">Loading progress…</h2>`;
+ const modal=document.getElementById("progressGraphModal");modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("graph-modal-open");
+ renderProgressGraph();
 }
 function closeProgressGraph(){const modal=document.getElementById("progressGraphModal");if(!modal)return;modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("graph-modal-open")}
-function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));if(id==="weekly")renderWeekly();window.scrollTo({top:0,behavior:"smooth"})}
+function showView(id){hideActivitySuggestions();document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));if(id==="weekly")renderWeekly();window.scrollTo({top:0,behavior:"smooth"})}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
-// On desktop, the fixed sidebar is not a scroll area. Stop wheel events
-// over it so the main workspace does not unexpectedly scroll underneath.
+// The desktop workspace menu is its own scrollable area.
 const workspaceNav = document.querySelector("nav");
 if (workspaceNav) {
-  workspaceNav.addEventListener("wheel", event => {
-    if (window.matchMedia("(min-width: 901px)").matches) {
-      event.preventDefault();
-    }
-  }, { passive: false });
+  workspaceNav.setAttribute("aria-label", "Your Workspace navigation");
 }
 
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
