@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEET Preparation RPG</title>
+<title>The AIIMS Path | NEET Medico</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{--bg:#0b1020;--panel:#141d33;--panel2:#1a2742;--line:#2b3a59;--text:#eef3ff;--muted:#9eacc7;--accent:#8b7cff;--green:#42d6a4;--gold:#ffc96b;--red:#ff7d8b}
@@ -32,35 +32,415 @@ main{max-width:1200px;margin:auto;padding:0 22px 50px}
 footer{text-align:center;color:#71809c;font-size:12px;padding:20px}
 @media(max-width:850px){.grid3{grid-template-columns:1fr}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){header{padding:16px 14px 10px}.cloud-panel{margin:0 14px 14px;padding:13px}.cloud-actions{display:grid;grid-template-columns:1fr}.cloud-actions input{min-width:0;width:100%}main{padding:0 14px 36px}nav{padding:0 14px;margin-bottom:14px}.formgrid{grid-template-columns:1fr}.target-row{grid-template-columns:1fr 75px 75px}.hero{padding:18px}.lecture{grid-template-columns:24px minmax(0,1fr)}.lecture .xp{grid-column:2}.subject-grid{grid-template-columns:1fr 1fr}}
+
+.profilebar{max-width:1200px;margin:8px auto 16px;padding:14px 22px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;background:linear-gradient(120deg,#182742,#20234b);border:1px solid #35466b;border-radius:18px}
+.profile-avatar{width:64px;height:64px;border-radius:50%;border:2px solid #8b7cff;background:#293858;display:grid;place-items:center;overflow:hidden;font-size:25px;font-weight:800;color:#fff;flex-shrink:0}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}.profile-name{font-size:20px;font-weight:800}.profile-meta{font-size:12px;color:var(--muted);margin-top:5px}.profile-clock{text-align:right;font-variant-numeric:tabular-nums}.profile-time{font-size:clamp(19px,3vw,27px);font-weight:850;letter-spacing:.5px}.profile-date{font-size:12px;color:var(--muted);margin-top:3px}.quote-strip{max-width:1200px;margin:0 auto 16px;padding:13px 18px;border:1px solid #514a83;background:#211f42;border-radius:14px;color:#e7e3ff}.quote-strip .small{margin-bottom:5px;color:#bdb6ef}.profile-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.profile-actions button{min-height:32px;padding:6px 10px;font-size:11px}
+@media(max-width:520px){.profilebar{margin:8px 14px 12px;padding:12px;grid-template-columns:auto 1fr;gap:10px}.profile-clock{grid-column:1/-1;text-align:left;border-top:1px solid var(--line);padding-top:9px}.quote-strip{margin:0 14px 14px}.profile-avatar{width:54px;height:54px}}
+
+
+/* Premium medico glass visual layer */
+:root{--bg:#100b25;--panel:rgba(55,35,105,.48);--panel2:rgba(91,56,155,.42);--line:rgba(220,196,255,.28);--text:#fbf8ff;--muted:#d0c3eb;--accent:#bd83ff;--green:#72e4c0;--gold:#ffd58b;--red:#ff91b0}
+body{background:radial-gradient(ellipse at 78% 5%,rgba(160,91,255,.42),transparent 34%),radial-gradient(ellipse at 60% 90%,rgba(91,53,171,.34),transparent 40%),linear-gradient(135deg,#100b25 0%,#211044 48%,#32145b 100%);background-attachment:fixed;color:var(--text)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(circle at 1px 1px,#fff 1px,transparent 0);background-size:34px 34px;z-index:-1}
+header{position:fixed;z-index:20;left:16px;top:16px;bottom:16px;width:248px;max-width:none;margin:0;padding:22px 16px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:18px;border:1px solid rgba(230,210,255,.27);border-radius:25px;background:linear-gradient(155deg,rgba(118,77,186,.42),rgba(48,27,91,.58));backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);box-shadow:0 18px 55px rgba(5,0,25,.32),inset 0 1px 0 rgba(255,255,255,.24)}
+.brand{align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#e0c4ff,#9b61ef);color:#37165f;box-shadow:0 8px 24px rgba(184,126,255,.35);font-size:25px}header h1{font-size:20px;line-height:1.15;letter-spacing:-.4px}.sub{color:#e0d2fa;font-size:11px}
+.deadline{margin-top:auto;background:rgba(255,255,255,.09);border:1px solid rgba(232,211,255,.22);color:#eee3ff;line-height:1.5;padding:12px;border-radius:14px}
+nav{position:fixed;z-index:21;left:32px;top:132px;bottom:115px;width:216px;max-width:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;overflow:visible}
+nav button{width:100%;min-height:51px;text-align:left;padding:12px 14px;border-radius:15px;color:#e3d7f8;background:rgba(255,255,255,.055);border:1px solid transparent;white-space:normal;font-size:13px;font-weight:650;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+nav button:hover{background:rgba(211,174,255,.16);transform:translateX(3px)}nav button.active{background:linear-gradient(110deg,rgba(179,119,255,.42),rgba(129,82,213,.26));border-color:rgba(233,211,255,.52);color:#fff;box-shadow:0 7px 24px rgba(153,91,255,.22),inset 0 1px 0 rgba(255,255,255,.2)}
+.profilebar,.quote-strip,.cloud-panel,main,.setup-panel,body>div.cloud-panel{max-width:1320px;margin-left:292px;margin-right:24px}
+.profilebar{margin-top:24px;margin-bottom:14px;padding:18px 22px;background:linear-gradient(115deg,rgba(125,81,190,.34),rgba(70,43,125,.34));border:1px solid rgba(231,211,255,.3);border-radius:22px;backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);box-shadow:0 12px 34px rgba(9,3,35,.2),inset 0 1px 0 rgba(255,255,255,.18)}
+.profile-avatar{border-color:#d4b2ff;background:linear-gradient(145deg,#8053bd,#37215f);box-shadow:0 0 0 5px rgba(210,174,255,.08)}.profile-meta{color:#e2d4f7}.profile-clock{color:#fff}.profile-date{color:#dfd2f4}
+.quote-strip{padding:16px 20px;margin-bottom:16px;background:linear-gradient(110deg,rgba(137,83,201,.36),rgba(79,48,139,.3));border:1px solid rgba(229,205,255,.34);border-radius:18px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,.17)}.quote-strip .small{color:#e4caff;letter-spacing:1px;font-weight:800;font-size:10px}.quote-strip #dailyQuote{font-size:15px;font-weight:650;line-height:1.5}
+.cloud-panel{padding:16px 19px;background:rgba(74,48,124,.36);border:1px solid rgba(221,199,255,.24);border-radius:18px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+main{padding:0 0 38px}.hero,.card,.panel,.subject,.level-pill{background:linear-gradient(145deg,rgba(137,94,195,.31),rgba(63,42,111,.34));border:1px solid rgba(224,202,255,.26);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 10px 28px rgba(8,2,29,.12)}
+.hero{background:linear-gradient(115deg,rgba(118,75,177,.46),rgba(63,77,139,.32));border-radius:22px}.hero h2{color:#fff}.hero p{color:#e1d6f4}.level-pill{background:rgba(37,20,73,.38);border-color:rgba(226,198,255,.32)}.card h3{color:#f0e5ff}.big{color:#fff}.small,.muted{color:#d0c3eb}.bar{background:rgba(22,11,48,.48)}.bar span{background:linear-gradient(90deg,#c47bff,#f0b6ff)}.section-head h2{color:#fff}.subject{background:rgba(62,39,107,.35)}.panel{background:rgba(65,42,112,.35)}
+button{background:linear-gradient(115deg,#a967ef,#8655d4);box-shadow:0 5px 16px rgba(126,70,201,.2)}button.secondary{background:rgba(232,215,255,.12);border:1px solid rgba(226,207,255,.2);color:#f4ebff;box-shadow:none}button.danger{background:rgba(154,55,98,.48)}
+.toolbar input,.toolbar select,.field input,.field select,.cloud-actions input{background:rgba(28,16,57,.62);border-color:rgba(222,199,255,.24);color:#fff}.toolbar input::placeholder,.field input::placeholder,.cloud-actions input::placeholder{color:#b9a9d4}
+.lecture{border-bottom-color:rgba(226,207,255,.13)}.lecture-meta{color:#cbbde4}.notice{background:rgba(137,91,192,.2);border-color:rgba(225,201,255,.25);color:#f0e5ff}.history-item{border-bottom-color:rgba(226,207,255,.14)}footer{margin-left:292px;color:#c6b4e4}
+@media(max-width:900px){header{position:relative;left:auto;top:auto;bottom:auto;width:auto;margin:12px 14px 10px;padding:14px 16px;flex-direction:row;align-items:center;justify-content:space-between}.deadline{margin-top:0;max-width:190px}nav{position:sticky;top:0;left:auto;bottom:auto;width:auto;margin:0 14px 14px;padding:8px;display:flex;flex-direction:row;gap:7px;overflow-x:auto;background:rgba(49,28,87,.78);border:1px solid rgba(225,203,255,.22);border-radius:16px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}nav button{width:auto;min-width:max-content;min-height:42px;padding:10px 13px}.profilebar,.quote-strip,.cloud-panel,main,footer,body>div.cloud-panel{margin-left:14px;margin-right:14px}.profilebar{margin-top:8px}main{padding:0 0 30px}}
+@media(max-width:560px){header{align-items:flex-start;flex-direction:column}.deadline{max-width:none;width:100%}.profilebar{grid-template-columns:auto 1fr;padding:13px}.profile-clock{grid-column:1/-1;text-align:left;border-top:1px solid rgba(255,255,255,.16);padding-top:9px}.profile-actions{gap:5px}.profile-actions button{font-size:10px}.quote-strip{padding:14px}.cloud-panel{padding:14px}.cloud-actions{display:grid;grid-template-columns:1fr}.cloud-actions input{width:100%;min-width:0}main{padding:0 0 30px}.grid3{grid-template-columns:1fr}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+
+
+/* THE AIIMS PATH — premium editorial glass interface */
+:root{
+ --bg:#090713;--panel:rgba(32,22,58,.56);--panel2:rgba(53,35,88,.48);
+ --line:rgba(224,202,255,.19);--text:#fbf8ff;--muted:#b9accf;
+ --accent:#c49aff;--green:#83e6cb;--gold:#f5d39b;--red:#ff9eb8;
+}
+html{background:#090713;scroll-behavior:smooth}
+body{
+ background:
+  radial-gradient(ellipse 48rem 35rem at 78% -8%,rgba(144,83,255,.29),transparent 68%),
+  radial-gradient(ellipse 38rem 32rem at 93% 65%,rgba(102,62,191,.18),transparent 72%),
+  radial-gradient(ellipse 30rem 24rem at 30% 100%,rgba(73,47,133,.20),transparent 72%),
+  linear-gradient(135deg,#090713 0%,#130d25 48%,#100b1d 100%);
+ background-attachment:fixed;letter-spacing:.005em
+}
+body:before{opacity:.10;background-image:radial-gradient(rgba(255,255,255,.8) .55px,transparent .7px);background-size:23px 23px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+body:after{content:"";position:fixed;z-index:-1;pointer-events:none;width:520px;height:520px;right:-220px;top:24%;border-radius:50%;background:rgba(150,91,255,.12);filter:blur(90px)}
+header{
+ width:258px;left:18px;top:18px;bottom:18px;padding:25px 17px;gap:25px;
+ border:1px solid rgba(231,213,255,.18);border-radius:28px;
+ background:linear-gradient(155deg,rgba(72,48,112,.72),rgba(25,17,47,.79) 58%,rgba(37,23,66,.76));
+ backdrop-filter:blur(32px) saturate(165%);-webkit-backdrop-filter:blur(32px) saturate(165%);
+ box-shadow:0 28px 80px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.18),inset 1px 0 0 rgba(255,255,255,.06)
+}
+header:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(145deg,rgba(255,255,255,.35),rgba(202,159,255,.12) 35%,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.brand{gap:12px}.logo{width:48px;height:48px;border-radius:17px;background:linear-gradient(145deg,#f0ddff 0%,#c18bff 45%,#8554d6 100%);color:#291343;box-shadow:0 8px 26px rgba(174,113,255,.35),inset 0 1px 1px rgba(255,255,255,.8);font-size:25px}
+header h1{font-size:20px;letter-spacing:-.75px;font-weight:800}.sub{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#c9b8e5;margin-top:7px}
+.deadline{margin-top:auto;max-width:none;background:linear-gradient(135deg,rgba(177,130,255,.14),rgba(255,255,255,.035));border:1px solid rgba(224,195,255,.19);border-radius:17px;padding:14px;color:#e8ddf7;font-size:11px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+nav{left:34px;top:132px;bottom:135px;width:226px;gap:8px}
+nav:before{content:"YOUR WORKSPACE";display:block;padding:0 11px 5px;color:#8f7fa9;font-size:9px;font-weight:800;letter-spacing:.2em}
+nav button{position:relative;min-height:53px;padding:13px 15px;border-radius:16px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.035);color:#bfb1d4;font-size:12px;letter-spacing:.015em;box-shadow:none}
+nav button:hover{background:rgba(190,151,255,.10);border-color:rgba(216,185,255,.15);transform:translateX(4px);color:#fff}
+nav button.active{background:linear-gradient(105deg,rgba(177,119,255,.24),rgba(128,86,198,.10));border-color:rgba(218,185,255,.32);color:#fff;box-shadow:0 8px 28px rgba(110,64,185,.17),inset 0 1px 0 rgba(255,255,255,.11)}
+nav button.active:after{content:"";position:absolute;left:-1px;top:13px;bottom:13px;width:3px;border-radius:4px;background:linear-gradient(#e2c5ff,#a56cff);box-shadow:0 0 13px #bd8aff}
+.profilebar,.quote-strip,.cloud-panel,main,footer{max-width:none;margin-left:300px;margin-right:28px}
+.profilebar{margin-top:25px;margin-bottom:17px;padding:18px 23px;border-radius:23px;background:linear-gradient(112deg,rgba(65,43,100,.60),rgba(34,24,61,.48));border:1px solid rgba(228,207,255,.18);backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%);box-shadow:0 18px 48px rgba(0,0,0,.17),inset 0 1px 0 rgba(255,255,255,.13)}
+.profile-avatar{width:58px;height:58px;border:1px solid rgba(232,211,255,.65);box-shadow:0 0 0 5px rgba(193,145,255,.07),0 8px 25px rgba(0,0,0,.22)}
+.profile-name{font-size:18px;letter-spacing:-.35px}.profile-meta{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#bca9d8}.profile-time{font-size:24px;letter-spacing:-.7px}.profile-date{color:#b9aacc;font-size:10px}
+.quote-strip{position:relative;overflow:hidden;margin-bottom:18px;padding:17px 21px 18px 23px;border-radius:20px;background:linear-gradient(105deg,rgba(106,68,157,.36),rgba(49,33,82,.43) 65%,rgba(37,26,63,.48));border:1px solid rgba(222,193,255,.20);backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 12px 30px rgba(0,0,0,.13)}
+.quote-strip:after{content:"✚";position:absolute;right:25px;top:50%;transform:translateY(-50%);font-size:55px;font-weight:200;color:rgba(224,197,255,.075);pointer-events:none}
+.quote-strip .small{font-size:9px;letter-spacing:.2em;color:#d3b8fa;margin-bottom:8px}.quote-strip #dailyQuote{font-family:Georgia,serif;font-size:16px;font-weight:500;letter-spacing:.01em;color:#f6efff;max-width:88%}
+.cloud-panel{padding:16px 20px;border-radius:19px;background:linear-gradient(120deg,rgba(50,35,78,.58),rgba(28,21,49,.54));border:1px solid rgba(222,203,250,.16);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+main{padding:0 0 42px}.hero{position:relative;overflow:hidden;min-height:185px;padding:29px 30px;border-radius:25px;background:linear-gradient(112deg,rgba(102,68,159,.58),rgba(55,51,105,.43) 58%,rgba(35,46,83,.36));border:1px solid rgba(225,205,255,.23);box-shadow:0 20px 48px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.17)}
+.hero:after{content:"✚";position:absolute;right:6%;top:50%;transform:translateY(-54%) rotate(-12deg);font-size:145px;line-height:1;color:rgba(238,218,255,.055);text-shadow:0 0 45px rgba(199,148,255,.12);pointer-events:none}
+.hero h2{font-size:clamp(25px,3vw,37px);letter-spacing:-1.2px;line-height:1.08;max-width:700px}.hero p{font-size:13px;color:#d2c5e8;line-height:1.7;max-width:620px}.level-pill{position:relative;z-index:1;min-width:185px;padding:17px 19px;border-radius:18px;background:rgba(20,13,38,.48);border:1px solid rgba(230,206,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.grid3{gap:16px;margin:18px 0 23px}.card,.panel,.subject{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(65,44,99,.57),rgba(29,22,50,.58));border:1px solid rgba(222,201,250,.17);border-radius:21px;backdrop-filter:blur(26px) saturate(145%);-webkit-backdrop-filter:blur(26px) saturate(145%);box-shadow:0 14px 35px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.10)}
+.card{padding:21px}.card:before,.panel:before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.23),transparent)}
+.card h3{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:#c9b9e2}.big{font-size:34px;letter-spacing:-1.5px}.small,.muted{color:#b7a9cc}.bar{height:7px;background:rgba(8,5,18,.55);border:1px solid rgba(255,255,255,.055)}.bar span{background:linear-gradient(90deg,#a96cff,#e0b4ff 58%,#9aebdc);box-shadow:0 0 13px rgba(192,136,255,.4)}
+.section-head{margin:26px 0 14px}.section-head h2{font-size:18px;letter-spacing:-.4px}.subject-grid{gap:12px}.subject{padding:15px;border-radius:17px;background:linear-gradient(145deg,rgba(54,38,83,.58),rgba(30,23,51,.55))}.subject strong{font-size:12px;color:#f2eaff}.subject span{color:#b6a7cb}
+.panel{padding:20px;border-radius:21px;margin-bottom:17px}.toolbar input,.toolbar select,.field input,.field select,.cloud-actions input{background:rgba(12,8,25,.58);border:1px solid rgba(224,201,255,.17);border-radius:12px;color:#fbf7ff}.toolbar input:focus,.toolbar select:focus,.field input:focus,.field select:focus,.cloud-actions input:focus{outline:none;border-color:rgba(195,151,255,.65);box-shadow:0 0 0 3px rgba(174,117,255,.12)}
+button{background:linear-gradient(135deg,#bd8aff,#8d5bd5);border:1px solid rgba(245,225,255,.22);box-shadow:0 7px 20px rgba(124,72,189,.22),inset 0 1px 0 rgba(255,255,255,.2);transition:transform .18s,filter .18s,box-shadow .18s}button:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 10px 24px rgba(124,72,189,.27),inset 0 1px 0 rgba(255,255,255,.2)}button.secondary{background:rgba(238,222,255,.075);border:1px solid rgba(224,202,255,.17);color:#e9ddf7}button.danger{background:rgba(151,55,94,.35);border-color:rgba(255,160,190,.18)}
+.lecture{border-bottom-color:rgba(222,201,250,.10);padding:15px 0}.lecture-title{font-size:13px}.lecture-meta{color:#a99abd}.xp{color:#9be9d3}.notice{background:rgba(130,87,180,.14);border:1px solid rgba(220,192,255,.18);border-radius:14px;color:#e8dcf7}.history-item{border-bottom-color:rgba(222,201,250,.11)}footer{padding:22px 0 30px;color:#8e7da7;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:900px){header{position:relative;left:auto;top:auto;bottom:auto;width:auto;margin:12px 14px 10px;padding:15px 17px;flex-direction:row;align-items:center;justify-content:space-between}.deadline{margin-top:0;max-width:190px}nav{position:sticky;top:8px;left:auto;bottom:auto;width:auto;margin:0 14px 15px;padding:9px;display:flex;flex-direction:row;gap:7px;overflow-x:auto;background:rgba(26,17,46,.82);border:1px solid rgba(225,203,255,.18);border-radius:17px;backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px)}nav:before{display:none}nav button{width:auto;min-width:max-content;min-height:42px;padding:10px 13px}.profilebar,.quote-strip,.cloud-panel,main,footer{margin-left:14px;margin-right:14px}.profilebar{margin-top:8px}main{padding-bottom:30px}}
+@media(max-width:560px){header{align-items:flex-start;flex-direction:column}.deadline{max-width:none;width:100%}.profilebar{grid-template-columns:auto 1fr;padding:13px}.profile-clock{grid-column:1/-1;text-align:left;border-top:1px solid rgba(255,255,255,.13);padding-top:9px}.quote-strip #dailyQuote{font-size:14px;max-width:100%}.quote-strip:after{right:12px;font-size:40px}.hero{padding:22px 20px;min-height:0}.hero:after{font-size:90px;right:0}.grid3{grid-template-columns:1fr}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+
+
+
+
+/* BRIGHT LIQUID GLASS — balanced for desktop and mobile performance */
+:root{
+ --bg:#f4efff;--panel:rgba(255,255,255,.55);--panel2:rgba(255,255,255,.68);
+ --line:rgba(255,255,255,.78);--text:#302044;--muted:#665777;
+ --accent:#8652dc;--green:#087f69;--gold:#9b5b0a;--red:#b83262;
+}
+html{background:#f3edff}
+body{
+ color:#302044;
+ background:
+  radial-gradient(ellipse at 8% 8%,rgba(255,255,255,.96) 0%,transparent 32%),
+  radial-gradient(ellipse at 88% 8%,rgba(208,174,255,.82) 0%,transparent 34%),
+  radial-gradient(ellipse at 92% 78%,rgba(155,203,255,.56) 0%,transparent 35%),
+  radial-gradient(ellipse at 15% 88%,rgba(255,190,224,.48) 0%,transparent 32%),
+  linear-gradient(135deg,#f8f4ff 0%,#eee6ff 48%,#eaf2ff 100%);
+ background-attachment:scroll;
+}
+body:before{opacity:.10;background-image:radial-gradient(rgba(100,68,145,.2) .55px,transparent .7px);background-size:28px 28px}
+header,.profilebar,.quote-strip,.cloud-panel,.hero,.card,.panel,.subject,.level-pill,nav{
+ backdrop-filter:blur(13px) saturate(165%);
+ -webkit-backdrop-filter:blur(13px) saturate(165%);
+}
+header{
+ background:linear-gradient(125deg,rgba(255,255,255,.76),rgba(228,211,255,.58) 52%,rgba(214,232,255,.62));
+ border:1px solid rgba(255,255,255,.9);
+ box-shadow:0 12px 34px rgba(103,72,158,.12),inset 0 1px 0 rgba(255,255,255,.98);
+}
+header h1{color:#34204f}.sub{color:#70598e}
+.logo{background:linear-gradient(140deg,#b889ff,#8150db 58%,#5d8be8);color:#fff;box-shadow:0 5px 16px rgba(123,77,198,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+.deadline{background:linear-gradient(120deg,rgba(255,255,255,.78),rgba(220,204,255,.65),rgba(211,231,255,.65));border:1px solid rgba(255,255,255,.9);color:#523b70;box-shadow:inset 0 1px 0 #fff}
+nav{background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.55);border-radius:17px;padding-top:7px;padding-bottom:7px}
+nav button{color:#5d4a77;background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.72);box-shadow:0 3px 10px rgba(88,59,136,.06);transition:background .14s,border-color .14s,color .14s}
+nav button:hover{background:rgba(255,255,255,.82);border-color:rgba(153,111,218,.34);color:#42245f;transform:none}
+nav button.active{background:linear-gradient(115deg,rgba(169,124,244,.94),rgba(127,105,226,.92) 55%,rgba(104,151,235,.9));color:#fff;border-color:rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(116,80,196,.24),inset 0 1px 0 rgba(255,255,255,.55)}
+.profilebar{background:linear-gradient(115deg,rgba(255,255,255,.72),rgba(226,207,255,.63) 48%,rgba(206,229,255,.66));border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 30px rgba(96,68,145,.10),inset 0 1px 0 #fff}
+.profile-name,.profile-time{color:#35214f}.profile-meta,.profile-date{color:#69567f}
+.profile-avatar{border:2px solid rgba(255,255,255,.95);box-shadow:0 4px 15px rgba(105,73,164,.2)}
+.quote-strip{background:linear-gradient(105deg,rgba(255,255,255,.72),rgba(221,198,255,.62) 52%,rgba(255,213,237,.55));border:1px solid rgba(255,255,255,.9);box-shadow:0 9px 24px rgba(105,72,156,.09),inset 0 1px 0 #fff;color:#45295f}
+.quote-strip .small{color:#7146a0}.quote-strip #dailyQuote{color:#43265f}
+.cloud-panel{background:linear-gradient(125deg,rgba(255,255,255,.68),rgba(218,231,255,.57));border:1px solid rgba(255,255,255,.9);box-shadow:0 9px 24px rgba(100,76,150,.09),inset 0 1px 0 #fff}
+.cloud-panel h2,.section-head h2,.subject-title h3{color:#38244f}
+.hero{background:linear-gradient(115deg,rgba(213,187,255,.78),rgba(199,221,255,.72) 55%,rgba(255,218,239,.68));border:1px solid rgba(255,255,255,.95);box-shadow:0 15px 36px rgba(103,73,157,.13),inset 0 1px 0 #fff}
+.hero h2{color:#34204f}.hero p{color:#604b78}.hero:after{color:rgba(111,73,173,.10)}
+.level-pill{background:linear-gradient(135deg,rgba(255,255,255,.74),rgba(226,212,255,.63));border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff}
+.card,.panel{background:linear-gradient(140deg,rgba(255,255,255,.73),rgba(245,239,255,.58) 58%,rgba(221,233,255,.58));border:1px solid rgba(255,255,255,.94);box-shadow:0 10px 27px rgba(91,66,138,.10),inset 0 1px 0 rgba(255,255,255,.98)}
+.card h3{color:#5c4676}.big{color:#33204c}.small,.muted{color:#665777}
+.card:before,.panel:before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent)}
+.subject{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(230,218,255,.61) 55%,rgba(220,237,255,.62));border:1px solid rgba(255,255,255,.96);box-shadow:0 7px 19px rgba(93,68,139,.09),inset 0 1px 0 #fff}
+.subject strong{display:flex;align-items:center;gap:8px;color:#38234f;font-size:13px;font-weight:800}
+.subject strong:before{content:"";width:29px;height:29px;flex:0 0 29px;display:inline-grid;place-items:center;border-radius:10px;color:#fff;font-size:16px;line-height:1;box-shadow:0 3px 9px rgba(62,42,103,.18),inset 0 1px 0 rgba(255,255,255,.5)}
+.subject:nth-child(1) strong:before{content:"⚛";background:linear-gradient(145deg,#568fe9,#4260c8)}
+.subject:nth-child(2) strong:before{content:"🧬";background:linear-gradient(145deg,#27bfa0,#138a83)}
+.subject:nth-child(3) strong:before{content:"⚗";background:linear-gradient(145deg,#e7a34c,#c76a24)}
+.subject:nth-child(4) strong:before{content:"🧪";background:linear-gradient(145deg,#ad7bea,#7950c5)}
+.subject:nth-child(5) strong:before{content:"🔬";background:linear-gradient(145deg,#e77aa8,#bd4f87)}
+.subject span{color:#5e4d73;font-weight:600}
+.bar{background:rgba(105,82,139,.14);border:1px solid rgba(255,255,255,.78)}
+.bar span{background:linear-gradient(90deg,#8955df 0%,#b16bea 48%,#5c9ce9 100%);box-shadow:0 0 9px rgba(137,91,218,.20)}
+button{background:linear-gradient(120deg,#9460df,#7954ce 58%,#5e82d9);border:1px solid rgba(255,255,255,.48);box-shadow:0 5px 13px rgba(113,77,183,.18),inset 0 1px 0 rgba(255,255,255,.34);color:#fff;transition:filter .14s}
+button:hover{filter:brightness(1.06);transform:none;box-shadow:0 5px 13px rgba(113,77,183,.18),inset 0 1px 0 rgba(255,255,255,.34)}
+button.secondary{background:rgba(255,255,255,.68);border:1px solid rgba(151,119,194,.24);color:#574071;box-shadow:inset 0 1px 0 #fff}
+button.danger{background:linear-gradient(120deg,#f2dce8,#f8e8ed);color:#873c5b;border-color:rgba(190,105,143,.18);box-shadow:none}
+.toolbar input,.toolbar select,.field input,.field select,.cloud-actions input{background:rgba(255,255,255,.78);border:1px solid rgba(145,115,185,.25);color:#35264a;box-shadow:inset 0 1px 2px rgba(90,65,130,.04)}
+.toolbar input::placeholder,.field input::placeholder,.cloud-actions input::placeholder{color:#8b7b9e}
+.toolbar input:focus,.toolbar select:focus,.field input:focus,.field select:focus,.cloud-actions input:focus{outline:none;border-color:#a783e1;box-shadow:0 0 0 3px rgba(150,108,220,.13)}
+.lecture{border-bottom-color:rgba(116,88,151,.16)}.lecture-title{color:#3e2c54}.lecture-meta{color:#766789}.xp{color:#087f69}.notice{background:rgba(231,220,250,.72);border-color:rgba(255,255,255,.85);color:#574071}.history-item{border-bottom-color:rgba(116,88,151,.14)}footer{color:#857497}
+@media(max-width:900px){nav{background:rgba(240,233,255,.82);border:1px solid rgba(255,255,255,.88);box-shadow:0 6px 18px rgba(91,65,133,.09)}}
+@media(prefers-reduced-transparency:reduce){header,.profilebar,.quote-strip,.cloud-panel,.hero,.card,.panel,.subject,.level-pill,nav{backdrop-filter:none;-webkit-backdrop-filter:none;background-color:rgba(255,255,255,.94)}}
+
+
+
+/* Interactive lift: blocks gently rise toward the cursor */
+@media (hover: hover) and (pointer: fine) {
+  .hero, .card, .panel, .subject, .subject-block, .profilebar, .quote-strip,
+  .cloud-panel, .level-pill, .lecture, .target-row, .history-item,
+  nav button, .quick-action, .mission-card {
+    transform: translateZ(0);
+    transition: transform 190ms cubic-bezier(.2,.75,.25,1),
+                box-shadow 190ms ease, border-color 190ms ease,
+                filter 190ms ease;
+    will-change: transform;
+  }
+  .hero:hover, .card:hover, .panel:hover, .subject:hover,
+  .subject-block:hover, .profilebar:hover, .quote-strip:hover,
+  .cloud-panel:hover, .level-pill:hover, .lecture:hover,
+  .target-row:hover, .history-item:hover, nav button:hover,
+  .quick-action:hover, .mission-card:hover {
+    transform: translate3d(0,-5px,0) scale(1.008);
+    box-shadow: 0 16px 34px rgba(70,42,116,.18),
+                0 3px 10px rgba(112,83,164,.10),
+                inset 0 1px 0 rgba(255,255,255,.9);
+    border-color: rgba(255,255,255,.98);
+    filter: saturate(1.06);
+  }
+  .lecture:hover, .target-row:hover, .history-item:hover {
+    transform: translate3d(0,-3px,0);
+    border-radius: 12px;
+    padding-left: 10px;
+    padding-right: 10px;
+    background: rgba(255,255,255,.20);
+  }
+  nav button:hover { transform: translate3d(4px,0,0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero, .card, .panel, .subject, .subject-block, .profilebar,
+  .quote-strip, .cloud-panel, .level-pill, .lecture, .target-row,
+  .history-item, nav button { transition: none !important; }
+}
+
+
+/* Performance pass: retain bright glass styling without expensive layered blur. */
+@media (min-width: 901px) {
+  header { backdrop-filter: blur(10px) saturate(125%); -webkit-backdrop-filter: blur(10px) saturate(125%); }
+}
+.profilebar, .quote-strip, .cloud-panel, .hero, .card, .panel, .subject, .level-pill, nav {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+.profilebar { background: linear-gradient(115deg,rgba(255,255,255,.78),rgba(226,207,255,.69) 48%,rgba(206,229,255,.72)); }
+.quote-strip { background: linear-gradient(105deg,rgba(255,255,255,.79),rgba(221,198,255,.70) 52%,rgba(255,213,237,.66)); }
+.cloud-panel { background: linear-gradient(125deg,rgba(255,255,255,.76),rgba(218,231,255,.68)); }
+.hero { background: linear-gradient(115deg,rgba(213,187,255,.86),rgba(199,221,255,.80) 55%,rgba(255,218,239,.76)); }
+.card, .panel { background: linear-gradient(140deg,rgba(255,255,255,.84),rgba(245,239,255,.74) 58%,rgba(221,233,255,.72)); }
+.subject { background: linear-gradient(145deg,rgba(255,255,255,.88),rgba(230,218,255,.76) 55%,rgba(220,237,255,.76)); }
+@media (hover: hover) and (pointer: fine) {
+  .hero, .card, .panel, .subject, .subject-block, .profilebar, .quote-strip, .cloud-panel, .level-pill, .lecture, .target-row, .history-item, nav button, .quick-action, .mission-card {
+    will-change: auto !important;
+    transition: transform 150ms ease-out, box-shadow 150ms ease-out, border-color 150ms ease-out !important;
+  }
+  .hero:hover, .card:hover, .panel:hover, .subject:hover, .subject-block:hover, .profilebar:hover, .quote-strip:hover, .cloud-panel:hover, .level-pill:hover, .lecture:hover, .target-row:hover, .history-item:hover, nav button:hover, .quick-action:hover, .mission-card:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 11px 23px rgba(70,42,116,.13), inset 0 1px 0 rgba(255,255,255,.95) !important;
+  }
+  nav button:hover { transform: translateX(3px) !important; }
+}
+
+
+
+/* Readability refinements: preserve the existing bright Liquid Glass design. */
+:root{--text:#2b1b40;--muted:#59486d}
+.small,.muted{color:#59486d;font-size:13px}
+.sub,.profile-meta,.profile-date{color:#59486d}
+.card h3{color:#49345f}
+.lecture-title{color:#342247;font-size:15px}
+.lecture-meta{color:#625173;font-size:13px}
+.field label{color:#59486d;font-size:13px;font-weight:650}
+.cloud-status{color:#59486d;font-size:13px}
+.notice{color:#49345f;font-size:14px}
+.drive-guide .small{font-size:13px;line-height:1.7}
+.drive-steps{color:#49345f;font-size:14px;line-height:1.85;padding-left:23px}
+.drive-steps li{padding-left:4px;margin:5px 0}
+.drive-steps a{color:#5b35a0;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.drive-steps code{color:#43266b;background:rgba(128,88,190,.10);padding:2px 5px;border-radius:5px}
+input,select{font-size:14px}
+input::placeholder{color:#766788!important;opacity:1}
+
+/* Hover lift is reserved for the main visual sections, not every small row. */
+@media (hover:hover) and (pointer:fine){
+  .hero,.card,.panel,.profilebar,.quote-strip,.cloud-panel,.level-pill{
+    transition:transform 150ms ease-out,box-shadow 150ms ease-out,border-color 150ms ease-out!important;
+    will-change:auto!important;
+  }
+  .hero:hover,.card:hover,.panel:hover,.profilebar:hover,.quote-strip:hover,.cloud-panel:hover,.level-pill:hover{
+    transform:translateY(-3px)!important;
+    box-shadow:0 11px 23px rgba(70,42,116,.13),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  }
+  .subject,.subject-block,.lecture,.target-row,.history-item,nav button,.quick-action,.mission-card{
+    transform:none!important;transition:none!important;will-change:auto!important;
+  }
+  .subject:hover,.subject-block:hover,.lecture:hover,.target-row:hover,.history-item:hover,nav button:hover,.quick-action:hover,.mission-card:hover{
+    transform:none!important;box-shadow:none!important;filter:none!important;
+  }
+}
+@media (prefers-reduced-motion:reduce){.hero,.card,.panel,.profilebar,.quote-strip,.cloud-panel,.level-pill{transition:none!important}}
+
+
+/* Sidebar scroll isolation: wheel movement over the fixed workspace menu
+   must not bubble through and scroll the main page. */
+@media (min-width: 901px) {
+  nav {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+/* Keep page movement smooth without adding animation to small content rows. */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+
+/* Organized syllabus: three main subject blocks, class-wise chapter grids. */
+.syllabus-major-block{
+  margin:18px 0 22px;padding:20px;border-radius:22px;
+  background:linear-gradient(140deg,rgba(255,255,255,.82),rgba(239,231,255,.76) 58%,rgba(224,237,255,.72));
+  border:1px solid rgba(255,255,255,.96);
+  box-shadow:0 10px 26px rgba(91,66,138,.10),inset 0 1px 0 #fff;
+}
+.syllabus-major-head,.syllabus-subject-head{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.syllabus-major-head{padding-bottom:14px;border-bottom:1px solid rgba(119,91,157,.16)}
+.syllabus-major-name{display:flex;align-items:center;gap:13px}
+.syllabus-major-name>span{
+  width:46px;height:46px;display:grid;place-items:center;border-radius:15px;
+  background:linear-gradient(145deg,#a984ed,#7099e8);font-size:23px;
+  box-shadow:0 5px 14px rgba(116,83,180,.18)
+}
+.syllabus-major-head h2{margin:0;color:#34204f;font-size:23px;letter-spacing:-.6px}
+.syllabus-major-head p,.syllabus-subject-head p{margin:4px 0 0;color:#665777;font-size:12px;font-weight:600}
+.syllabus-count{flex:0 0 auto;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(144,113,190,.18);color:#5b4777;font-size:11px;font-weight:800}
+.syllabus-subject-panel{margin-top:15px;padding:16px;border-radius:17px;background:rgba(255,255,255,.52);border:1px solid rgba(255,255,255,.9)}
+.syllabus-subject-head h3{margin:0;color:#432b61;font-size:16px}
+.syllabus-year-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}
+.syllabus-year{min-width:0;padding:13px;border-radius:14px;background:rgba(244,239,255,.78);border:1px solid rgba(150,121,192,.16)}
+.syllabus-year h4{margin:0 0 10px;color:#654493;font-size:12px;font-weight:850;letter-spacing:.04em}
+.syllabus-chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.syllabus-chapter{
+  min-width:0;display:flex;align-items:flex-start;gap:8px;padding:11px 10px;
+  border-radius:12px;background:rgba(255,255,255,.92);
+  border:1px solid rgba(140,111,183,.17);box-shadow:0 3px 9px rgba(88,64,130,.045);
+  cursor:pointer;transition:border-color .14s,background .14s;
+}
+.syllabus-chapter:hover{border-color:rgba(132,91,203,.42);background:#fff}
+.syllabus-chapter input{margin:3px 0 0;flex:0 0 auto}
+.chapter-copy{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.chapter-copy strong{color:#352448;font-size:12px;line-height:1.35;font-weight:750;overflow-wrap:anywhere}
+.chapter-copy small{color:#756687;font-size:10px;line-height:1.35}
+.chapter-xp{flex:0 0 auto;color:#087f69;font-size:10px;font-weight:800;white-space:nowrap}
+.syllabus-chapter.done{background:rgba(226,248,239,.82);border-color:rgba(73,164,125,.24)}
+.syllabus-chapter.done .chapter-copy strong{text-decoration:line-through;color:#687b70}
+.syllabus-empty-year{grid-column:1/-1;color:#81728f;font-size:11px;padding:10px}
+@media(max-width:760px){
+  .syllabus-major-block{padding:14px}
+  .syllabus-subject-panel{padding:12px}
+  .syllabus-year-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .syllabus-chapter-grid{grid-template-columns:1fr}
+  .syllabus-major-head h2{font-size:20px}
+  .syllabus-major-name>span{width:40px;height:40px}
+  .syllabus-count{font-size:10px;padding:6px 8px}
+}
+
+
+/* Simple subject-first syllabus layout */
+.syllabus-subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:4px 0 10px}
+.syllabus-subject-tile{width:100%;min-height:178px;display:flex;align-items:flex-start;gap:12px;text-align:left;padding:19px 16px;border-radius:19px;border:1px solid rgba(255,255,255,.95);color:#392650;box-shadow:0 8px 22px rgba(88,62,130,.09),inset 0 1px 0 #fff;transition:transform .16s ease,box-shadow .16s ease}
+.syllabus-subject-tile.physics{background:linear-gradient(145deg,#e5efff,#d6e5ff 55%,#f1eaff)}
+.syllabus-subject-tile.chemistry{background:linear-gradient(145deg,#f3e7ff,#e9dcff 55%,#dceaff)}
+.syllabus-subject-tile.biology{background:linear-gradient(145deg,#e0f7ee,#d9f1f1 55%,#e8f0ff)}
+.syllabus-subject-tile:hover{transform:translateY(-3px);box-shadow:0 13px 27px rgba(88,62,130,.14)}
+.subject-tile-icon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.78);font-size:22px;box-shadow:0 3px 9px rgba(75,55,110,.08)}
+.subject-tile-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:7px}
+.subject-tile-copy>strong{font-size:19px;color:#392650;line-height:1.2}
+.subject-tile-copy>small{font-size:11px;line-height:1.4;color:#6b5a7f;min-height:30px}
+.subject-tile-progress{font-size:11px;font-weight:750;color:#5c4775}
+.subject-tile-bar,.syllabus-detail-top>.subject-tile-bar{height:7px;display:block;overflow:hidden;border-radius:99px;background:rgba(96,75,130,.13);margin-top:2px}
+.subject-tile-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8957d8,#6599e9)}
+.subject-tile-arrow{font-size:28px;line-height:1;color:#71558f;align-self:center}
+.syllabus-hint{margin:13px 2px 2px;color:#77658c;font-size:12px}
+.syllabus-detail-top{padding:5px 2px 15px;border-bottom:1px solid rgba(116,88,151,.15);margin-bottom:13px}
+.syllabus-back{padding:7px 12px;min-height:34px;margin-bottom:14px;font-size:12px}
+.syllabus-detail-title{display:flex;align-items:center;gap:12px;margin-bottom:11px}
+.syllabus-detail-title h2{margin:0;color:#392650;font-size:23px}
+.syllabus-detail-title p{margin:4px 0 0;color:#756487;font-size:12px}
+.syllabus-detail-title .subject-tile-icon{background:linear-gradient(145deg,#e9ddff,#dceaff)}
+.syllabus-list-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:3px 0 10px}
+.syllabus-list-heading h3{margin:0;color:#46305f;font-size:15px}
+.syllabus-list-heading p{margin:4px 0 0;color:#76668a;font-size:11px}
+.syllabus-subject-list{padding:13px 0 4px}
+.syllabus-subject-list+.syllabus-subject-list{border-top:1px solid rgba(116,88,151,.15);margin-top:12px;padding-top:16px}
+.syllabus-year-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.syllabus-year{padding:11px;border-radius:14px;background:rgba(246,242,255,.52);border:1px solid rgba(160,136,193,.15)}
+.syllabus-year h4{margin:0 0 9px;color:#7552a0;font-size:10px;letter-spacing:.07em}
+.syllabus-chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.syllabus-chapter{padding:10px 9px;border-radius:11px;background:linear-gradient(120deg,rgba(239,232,255,.88),rgba(231,241,255,.88));border:1px solid rgba(150,124,188,.18);box-shadow:none;gap:7px}
+.syllabus-chapter:nth-child(4n+2){background:linear-gradient(120deg,rgba(255,235,244,.9),rgba(246,235,255,.9))}
+.syllabus-chapter:nth-child(4n+3){background:linear-gradient(120deg,rgba(225,246,239,.9),rgba(233,243,255,.9))}
+.syllabus-chapter:nth-child(4n){background:linear-gradient(120deg,rgba(255,243,222,.9),rgba(255,235,242,.9))}
+.syllabus-chapter.done{background:linear-gradient(120deg,#e2f6eb,#e8f4ee);border-color:rgba(66,153,111,.25)}
+.syllabus-chapter:hover{transform:none;box-shadow:0 4px 10px rgba(88,64,130,.07)}
+.chapter-copy strong{font-size:11px}.chapter-copy small{font-size:10px}
+@media(max-width:760px){.syllabus-subject-grid{grid-template-columns:1fr}.syllabus-subject-tile{min-height:120px}.syllabus-year-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.syllabus-chapter-grid{grid-template-columns:1fr}.syllabus-detail-title h2{font-size:20px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><div class="logo">R</div><div><h1>NEET Preparation RPG</h1><div class="sub">Study with purpose. Earn XP. Level up.</div></div></div>
-  <div class="deadline">🏁 Syllabus deadline: <strong>31 March 2027</strong></div>
+  <div class="brand"><div class="logo">✚</div><div><h1>The AIIMS Path</h1><div class="sub">Your journey to the white coat</div></div></div>
+  <div class="deadline">🩺 NEET 2027 · Syllabus deadline <strong>31 March 2027</strong></div>
 </header>
 <nav>
-  <button class="active" data-view="dashboard">Dashboard</button>
-  <button data-view="syllabus">Syllabus & Lectures</button>
-  <button data-view="weekly">Weekly Missions</button>
-  <button data-view="tests">Tests & Revision</button>
-  <button data-view="history">Activity History</button>
+  <button class="active" data-view="dashboard">⌂ &nbsp; Dashboard</button>
+  <button data-view="syllabus">▤ &nbsp; Syllabus & Lectures</button>
+  <button data-view="weekly">◎ &nbsp; Weekly Missions</button>
+  <button data-view="tests">✚ &nbsp; Tests & Revision</button>
+  <button data-view="history">◷ &nbsp; Activity History</button>
+  <button data-view="drive">☁ &nbsp; Google Drive</button>
 </nav>
-<section class="cloud-panel" aria-label="Google Drive backup">
-  <h2>☁️ Google Drive backup</h2>
-  <div class="small">Progress saves on this device automatically. Connect Google Drive to back it up and restore it on another device. Automatic uploads work while your Google access session is active; reconnect after it expires or after reopening the site.</div>
-  <div class="cloud-actions">
-    <input id="googleClientId" type="text" placeholder="Paste your Google OAuth Client ID here" aria-label="Google OAuth Client ID">
-    <button onclick="connectGoogleDrive()">Connect Google Drive</button>
-    <button class="secondary" onclick="saveToDrive()">Save to Drive</button>
-    <button class="secondary" onclick="loadFromDrive()">Restore from Drive</button>
+<section class="profilebar" aria-label="User profile">
+  <div class="profile-avatar" id="profileAvatar" aria-label="Profile picture">👤</div>
+  <div>
+    <div class="small">YOUR MEDICAL JOURNEY STARTS HERE</div>
+    <div class="profile-name" id="profileName">Student</div>
+    <div class="profile-meta" id="profileLeague">🥉 Bronze Warrior · Provisional</div>
+    <div class="profile-actions"><button class="secondary" onclick="editProfileName()">Edit name</button><button class="secondary" onclick="document.getElementById('profilePhotoInput').click()">Change photo</button><button class="secondary" onclick="removeProfilePhoto()">Remove photo</button><input id="profilePhotoInput" type="file" accept="image/*" hidden onchange="handleProfilePhoto(event)"></div>
   </div>
-  <div id="cloudStatus" class="cloud-status" aria-live="polite">Not connected. Your progress is still saved locally in this browser.</div>
+  <div class="profile-clock"><div class="profile-time" id="liveClock">--:--:--</div><div class="profile-date" id="liveDate">Loading date…</div></div>
 </section>
+<section class="quote-strip"><div class="small">🩺 DAILY DOSE OF DISCIPLINE</div><div id="dailyQuote">Small consistent steps create remarkable results.</div></section>
 <main>
 <section id="dashboard" class="view active">
   <div class="hero">
-    <div><h2>Your NEET quest starts here.</h2><p>Complete lectures, revise consistently, attempt tests and build your preparation streak. Your lifetime XP is permanent; weekly ranks are recalculated.</p></div>
+    <div><h2>Future doctor, your shift starts now.</h2><p>Master concepts, strengthen your clinical thinking, revise NCERT and keep showing up. Every focused session takes you closer to the white coat.</p></div>
     <div class="level-pill"><div class="small">CURRENT PLAYER LEVEL</div><div class="big" id="levelName">Level 1</div><div class="small" id="levelXp">0 / 500 XP to next level</div><div class="bar"><span id="levelBar"></span></div></div>
   </div>
   <div class="grid3">
@@ -68,16 +448,16 @@ footer{text-align:center;color:#71809c;font-size:12px;padding:20px}
     <div class="card"><h3>📚 Syllabus Progress</h3><div class="big" id="lectureProgress">0 / 73</div><div class="small" id="lectureHours">0 of 410h 15m completed</div><div class="bar"><span id="syllabusBar"></span></div><div class="small" id="remaining">All lectures are waiting for you.</div></div>
     <div class="card"><h3>🏆 This Week</h3><div class="big" id="weeklyRank">Bronze</div><div class="small" id="weeklyScore">Provisional weekly score: 0</div><div class="bar"><span id="weeklyBar"></span></div><div class="small" id="weekDates"></div></div>
   </div>
-  <div class="section-head"><h2>Subject progress</h2><span class="small">73 videos · 5 playlists</span></div>
+  <div class="section-head"><h2>🧬 Subject progress</h2><span class="small">73 videos · 5 playlists</span></div>
   <div class="subject-grid" id="subjectProgress"></div>
-  <div class="panel" style="margin-top:16px"><div class="section-head"><h2>Quick actions</h2></div><div class="row"><button onclick="showView('syllabus')">Continue lectures</button><button class="secondary" onclick="showView('weekly')">Update weekly targets</button><button class="secondary" onclick="showView('tests')">Log a test / revision</button><button class="secondary" onclick="completeDaily()">Complete today's targets (+25 XP)</button></div><p class="small" id="dailyMessage">Daily target reward can be claimed once per calendar day.</p></div>
+  <div class="panel" style="margin-top:16px"><div class="section-head"><h2>🩺 Quick actions</h2></div><div class="row"><button onclick="showView('syllabus')">Continue lectures</button><button class="secondary" onclick="showView('weekly')">Update weekly targets</button><button class="secondary" onclick="showView('tests')">Log a test / revision</button><button class="secondary" onclick="completeDaily()">Complete today's targets (+25 XP)</button></div><p class="small" id="dailyMessage">Daily target reward can be claimed once per calendar day.</p></div>
 </section>
 
 <section id="syllabus" class="view">
   <div class="section-head"><h2>Syllabus & lecture tracker</h2><span class="small">Tick a lecture only when you finish it.</span></div>
   <div class="notice">Lecture XP is based on the full video duration. Completing a lecture awards XP once; unticking it reverses that lecture's reward. Long lectures can be watched across multiple days, but mark them complete only after finishing the full video.</div>
-  <div class="panel" style="margin-top:14px">
-    <div class="toolbar"><input id="lectureSearch" placeholder="Search lecture or topic..." oninput="renderSyllabus()"><select id="subjectFilter" onchange="renderSyllabus()"><option value="all">All subjects</option><option>Physics</option><option>Biology</option><option>Physical Chemistry</option><option>Organic Chemistry</option><option>Inorganic Chemistry</option></select><select id="statusFilter" onchange="renderSyllabus()"><option value="all">All lectures</option><option value="pending">Pending</option><option value="done">Completed</option></select></div>
+  <div class="panel syllabus-workspace" style="margin-top:14px">
+    <div class="toolbar"><input id="lectureSearch" placeholder="Search lecture or topic..." oninput="renderSyllabus()"><select id="subjectFilter" onchange="renderSyllabus()" style="display:none"><option value="all">All Chemistry</option><option>Physical Chemistry</option><option>Organic Chemistry</option><option>Inorganic Chemistry</option></select><select id="statusFilter" onchange="renderSyllabus()"><option value="all">All lectures</option><option value="pending">Pending</option><option value="done">Completed</option></select></div>
     <div id="syllabusList"></div>
   </div>
 </section>
@@ -129,19 +509,35 @@ footer{text-align:center;color:#71809c;font-size:12px;padding:20px}
   <div class="notice">Every XP change is recorded here. This history is also used to calculate lifetime XP and audit corrections, so do not manually edit or delete its entries.</div>
   <div class="panel" style="margin-top:14px"><div id="historyList"></div></div>
 </section>
+
+<section id="drive" class="view">
+  <div class="section-head"><h2>Google Drive backup</h2><span class="small">Back up or restore your study progress</span></div>
+  <section class="cloud-panel" aria-label="Google Drive backup controls">
+    <h2>☁️ Secure your study progress</h2>
+    <div class="small">Progress saves on this device automatically. Connect Google Drive to back it up and restore it on another device. Automatic uploads work while your Google access session is active; reconnect after it expires or after reopening the site.</div>
+    <div class="cloud-actions">
+      <input id="googleClientId" type="text" placeholder="Paste your Google OAuth Client ID here" aria-label="Google OAuth Client ID">
+      <button onclick="connectGoogleDrive()">Connect Google Drive</button>
+      <button class="secondary" onclick="saveToDrive()">Save to Drive</button>
+      <button class="secondary" onclick="loadFromDrive()">Restore from Drive</button>
+    </div>
+    <div id="cloudStatus" class="cloud-status" aria-live="polite">Not connected. Your progress is still saved locally in this browser.</div>
+  </section>
+  <section class="panel drive-guide">
+    <div class="section-head"><h2>Google Drive setup guide</h2><span class="small">One-time setup</span></div>
+    <ol class="drive-steps">
+      <li>Open <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a> and create a project.</li>
+      <li>Enable <strong>Google Drive API</strong> for that project.</li>
+      <li>Configure the OAuth consent screen and add your Google account as a test user if the app is in testing mode.</li>
+      <li>Create an OAuth Client ID of type <strong>Web application</strong>. Add the website's exact address under <strong>Authorized JavaScript origins</strong>. For local testing, use <code>http://localhost:8000</code> when serving the folder with a local server. A <code>file://</code> address will not work for Google sign-in.</li>
+      <li>Copy the Client ID into the box above, select <strong>Connect Google Drive</strong> and approve access.</li>
+    </ol>
+    <p class="small">This app stores one private backup file in your Drive app data area (not in the normal My Drive file list). It does not receive your Google password. Your local browser save continues to work even when Drive is disconnected. Google access tokens are kept only in memory, so you may need to reconnect after refreshing or reopening the site. To use the same progress on your phone and computer, open the same hosted website on both and connect the same Google account.</p>
+  </section>
+</section>
 </main>
-<footer>NEET Preparation RPG · Local browser save plus optional Google Drive backup.</footer>
-<div class="cloud-panel" style="margin-bottom:24px">
-  <h2>Google Drive setup (one-time)</h2>
-  <ol class="small" style="line-height:1.8;padding-left:20px">
-    <li>Open <a href="https://console.cloud.google.com/" target="_blank" rel="noopener" style="color:#b9b0ff">Google Cloud Console</a> and create a project.</li>
-    <li>Enable <strong>Google Drive API</strong> for that project.</li>
-    <li>Configure the OAuth consent screen and add your Google account as a test user if the app is in testing mode.</li>
-    <li>Create an OAuth Client ID of type <strong>Web application</strong>. Add the website's exact address under <strong>Authorized JavaScript origins</strong>. For local testing, use <code>http://localhost:8000</code> when serving the folder with a local server. A <code>file://</code> address will not work for Google sign-in.</li>
-    <li>Copy the Client ID into the Google Drive box above, then select <strong>Connect Google Drive</strong> and approve access.</li>
-  </ol>
-  <p class="small">This app stores one private backup file in your Drive app data area (not in the normal My Drive file list). It does not receive your Google password. Your local browser save continues to work even when Drive is disconnected. Google access tokens are kept only in memory, so you may need to reconnect after refreshing or reopening the site. To use the same progress on your phone and computer, open the same hosted website on both and connect the same Google account.</p>
-</div>
+<footer>The AIIMS Path <span aria-hidden="true">·</span> Earn your white coat, one day at a time.</footer>
+
 
 <script>
 const DATA = {
@@ -160,6 +556,8 @@ const STORAGE="neetRpg_v1";
 const CLIENT_STORAGE="neetRpg_google_client_id";
 const DRIVE_FILE_STORAGE="neetRpg_drive_file_id";
 const DRIVE_FILENAME="neet-rpg-progress.json";
+const PROFILE_NAME_KEY="neetRpg_profile_name";
+const PROFILE_PHOTO_KEY="neetRpg_profile_photo";
 let googleToken="";
 let googleTokenClient=null;
 let cloudSyncTimer=null;
@@ -168,6 +566,7 @@ const lectures=[];
 for(const subject of subjects) DATA[subject].forEach((v,i)=>lectures.push({id:subject+"-"+i,subject,title:v[0],duration:v[1],seconds:toSeconds(v[1])}));
 const totalSeconds=lectures.reduce((a,l)=>a+l.seconds,0);
 let state=loadState();
+let activeSyllabusSubject=null;
 function toSeconds(t){return t.split(":").reduce((a,n)=>a*60+Number(n),0)}
 function durationText(sec){let h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return h+"h "+String(m).padStart(2,"0")+"m"}
 function xpFor(seconds){let h=seconds/3600;if(h<2)return 10;if(h<3)return 15;if(h<4)return 20;if(h<5)return 25;if(h<6)return 30;if(h<7)return 35;if(h<=9)return 45;return 50}
@@ -178,7 +577,7 @@ function cloudMessage(message){const el=document.getElementById("cloudStatus");i
 function getClientId(){return (document.getElementById("googleClientId")?.value||localStorage.getItem(CLIENT_STORAGE)||"").trim()}
 function initGoogleTokenClient(){
  const clientId=getClientId();
- if(!clientId){cloudMessage("Add your Google OAuth Client ID first. See the setup steps below the website.");return false}
+ if(!clientId){cloudMessage("Add your Google OAuth Client ID first. Open the Google Drive section in the left menu for the setup guide.");return false}
  if(!window.google?.accounts?.oauth2){cloudMessage("Google sign-in is still loading. Wait a moment and try again.");return false}
  localStorage.setItem(CLIENT_STORAGE,clientId);
  googleTokenClient=google.accounts.oauth2.initTokenClient({client_id:clientId,scope:"https://www.googleapis.com/auth/drive.appdata",callback:async(response)=>{
@@ -208,7 +607,7 @@ async function findDriveFile(){
  return (result.files||[]).find(f=>f.id===savedId)||(result.files||[])[0]||null;
 }
 async function uploadDriveState(){
- const payload=JSON.stringify({app:"NEET Preparation RPG",version:1,savedAt:new Date().toISOString(),state});
+ const payload=JSON.stringify({app:"The AIIMS Path",version:1,savedAt:new Date().toISOString(),state});
  let file=await findDriveFile();
  if(file){await driveRequest("https://www.googleapis.com/upload/drive/v3/files/"+file.id+"?uploadType=media",{method:"PATCH",headers:{"Content-Type":"application/json"},body:payload});localStorage.setItem(DRIVE_FILE_STORAGE,file.id)}
  else{
@@ -256,9 +655,82 @@ function renderDashboard(){
  document.getElementById("subjectProgress").innerHTML=subjects.map(sub=>{let arr=lectures.filter(l=>l.subject===sub),n=arr.filter(l=>state.completed[l.id]).length;return `<div class="subject"><strong>${sub}</strong><span>${n}/${arr.length} lectures · ${Math.round(n/arr.length*100)}%</span><div class="bar"><span style="width:${n/arr.length*100}%"></span></div></div>`}).join("");
  let today=localDateKey();document.getElementById("dailyMessage").textContent=state.dailyClaims[today]?"Today's +25 XP daily target reward has been claimed.":"Daily target reward can be claimed once per calendar day.";
 }
+function openSyllabusSubject(name){
+ activeSyllabusSubject=name;
+ const branch=document.getElementById("subjectFilter");
+ if(branch)branch.value="all";
+ renderSyllabus();
+}
+function backToSyllabusSubjects(){
+ activeSyllabusSubject=null;
+ const search=document.getElementById("lectureSearch");
+ if(search)search.value="";
+ const status=document.getElementById("statusFilter");
+ if(status)status.value="all";
+ renderSyllabus();
+}
 function renderSyllabus(){
- let q=(document.getElementById("lectureSearch")?.value||"").toLowerCase(),sub=document.getElementById("subjectFilter")?.value||"all",status=document.getElementById("statusFilter")?.value||"all";
- let html="";subjects.filter(s=>sub==="all"||s===sub).forEach(subject=>{let arr=lectures.filter(l=>l.subject===subject&&(!q||(l.title+" "+l.subject).toLowerCase().includes(q))&&(status==="all"||(status==="done"&&state.completed[l.id])||(status==="pending"&&!state.completed[l.id])));if(!arr.length)return;let n=arr.filter(l=>state.completed[l.id]).length;html+=`<div class="subject-block"><div class="subject-title"><h3>${subject}</h3><span class="small">${n}/${DATA[subject].length} completed</span></div>`;arr.forEach(l=>{let done=!!state.completed[l.id],xp=xpFor(l.seconds);html+=`<div class="lecture ${done?"done":""}"><input type="checkbox" ${done?"checked":""} onchange="toggleLecture('${l.id}')"><div><div class="lecture-title">${l.title}</div><div class="lecture-meta">${l.duration} · ${durationText(l.seconds)} · ${subject}</div></div><div class="xp">${done?"Completed":"+"+xp+" XP"}</div></div>`});html+="</div>"});document.getElementById("syllabusList").innerHTML=html||'<div class="empty">No lectures match your search.</div>';
+  const q=(document.getElementById("lectureSearch")?.value||"").trim().toLowerCase();
+  const status=document.getElementById("statusFilter")?.value||"all";
+  const branchFilter=document.getElementById("subjectFilter")?.value||"all";
+  const year11={
+    "Physics":["Basic Maths","Vectors","Units and Measurements & Vectors","Motion in a Straight Line","Motion in a Plane","Laws of Motion and Friction","Circular Motion","Work, Energy & Power","Centre of Mass","Rotational Motion","Gravitation","Mechanical Properties of Solids","Mechanical Properties of Fluids","Thermal Properties of Matter","Kinetic Theory & Thermodynamics","Simple Harmonic Motion","Waves"],
+    "Biology":["Cell Structure & Function","Diversity in Living World","Plant Physiology","Structural Organisation in Plants & Animals","Human Physiology (Part 1)","Human Physiology (Part 2)","Human Physiology (Part 3)","Human Physiology (Part 4)","Human Physiology (Part 5)","Structural Organisation in Plant & Animal"],
+    "Physical Chemistry":["Mole Concept","Redox Reaction & Volumetric Analysis","Thermodynamics","Equilibrium","Structure of Atom"],
+    "Organic Chemistry":["IUPAC Nomenclature","Isomerism","GOC","Hydrocarbon"],
+    "Inorganic Chemistry":["Periodic Table","Chemical Bonding"]
+  };
+  const groups=[
+    {name:"Physics",icon:"⚛",sub:"Physics",tone:"physics",desc:"Build your concepts, one chapter at a time."},
+    {name:"Chemistry",icon:"⚗",sub:null,tone:"chemistry",desc:"Physical, Organic and Inorganic Chemistry."},
+    {name:"Biology",icon:"🧬",sub:"Biology",tone:"biology",desc:"Explore the living world and human biology."}
+  ];
+  const allFor=g=>lectures.filter(l=>g.name==="Chemistry"?["Physical Chemistry","Organic Chemistry","Inorganic Chemistry"].includes(l.subject):l.subject===g.sub);
+  const secondsFor=list=>list.reduce((sum,l)=>sum+l.seconds,0);
+  const doneFor=list=>list.filter(l=>state.completed[l.id]).length;
+  const matches=l=>(!q||(l.title+" "+l.subject).toLowerCase().includes(q))&&
+    (status==="all"||(status==="done"&&state.completed[l.id])||(status==="pending"&&!state.completed[l.id]))&&
+    (branchFilter==="all"||l.subject===branchFilter);
+  const renderLecture=l=>{
+    const done=!!state.completed[l.id];
+    return `<label class="syllabus-chapter ${done?"done":""}">
+      <input type="checkbox" ${done?"checked":""} onchange="toggleLecture('${l.id}')" aria-label="Mark ${escapeHtml(l.title)} ${done?"incomplete":"complete"}">
+      <span class="chapter-copy"><strong>${escapeHtml(l.title)}</strong><small>${escapeHtml(l.duration)} · ${durationText(l.seconds)}</small></span>
+      <span class="chapter-xp">${done?"Done":"+"+xpFor(l.seconds)+" XP"}</span>
+    </label>`;
+  };
+  const listForSubject=subject=>{
+    const all=lectures.filter(l=>l.subject===subject),filtered=all.filter(matches);
+    const sorted=[{label:"CLASS 11 · +1",items:filtered.filter(l=>(year11[subject]||[]).includes(l.title))},{label:"CLASS 12 · +2",items:filtered.filter(l=>!(year11[subject]||[]).includes(l.title))}];
+    return `<section class="syllabus-subject-list">
+      <div class="syllabus-list-heading"><div><h3>${escapeHtml(subject)}</h3><p>${all.length} chapters · ${durationText(secondsFor(all))} total watch time</p></div><span class="syllabus-count">${doneFor(all)}/${all.length} done</span></div>
+      <div class="syllabus-year-grid">${sorted.map(group=>`<div class="syllabus-year"><h4>${group.label}</h4><div class="syllabus-chapter-grid">${group.items.length?group.items.map(renderLecture).join(""):'<div class="syllabus-empty-year">No chapters match these filters.</div>'}</div></div>`).join("")}</div>
+    </section>`;
+  };
+  const list=document.getElementById("syllabusList");
+  const branch=document.getElementById("subjectFilter");
+  if(!activeSyllabusSubject){
+    if(branch)branch.style.display="none";
+    const tiles=groups.map(g=>{
+      const all=allFor(g),done=doneFor(all),pct=all.length?Math.round(done/all.length*100):0;
+      const matching=all.filter(matches).length;
+      return `<button type="button" class="syllabus-subject-tile ${g.tone}" onclick="openSyllabusSubject('${g.name}')">
+        <span class="subject-tile-icon">${g.icon}</span><span class="subject-tile-copy"><strong>${g.name}</strong><small>${g.desc}</small><span class="subject-tile-progress">${done} / ${all.length} chapters completed</span><span class="subject-tile-bar"><i style="width:${pct}%"></i></span></span><span class="subject-tile-arrow">›</span>
+      </button>`;
+    }).join("");
+    list.innerHTML=`<div class="syllabus-subject-grid">${tiles}</div><p class="syllabus-hint">Choose a subject to open its chapter list and mark lectures complete.</p>`;
+    return;
+  }
+  const group=groups.find(g=>g.name===activeSyllabusSubject);
+  if(!group){activeSyllabusSubject=null;renderSyllabus();return;}
+  if(branch)branch.style.display=group.name==="Chemistry"?"block":"none";
+  const all=allFor(group),done=doneFor(all),pct=all.length?Math.round(done/all.length*100):0;
+  let sections="";
+  if(group.name==="Chemistry"){
+    const branches=["Physical Chemistry","Organic Chemistry","Inorganic Chemistry"].filter(x=>branchFilter==="all"||x===branchFilter);
+    sections=branches.map(listForSubject).join("");
+  }else sections=listForSubject(group.sub);
+  list.innerHTML=`<div class="syllabus-detail-top"><button type="button" class="secondary syllabus-back" onclick="backToSyllabusSubjects()">← All subjects</button><div class="syllabus-detail-title"><span class="subject-tile-icon ${group.tone}">${group.icon}</span><div><h2>${group.name}</h2><p>${done}/${all.length} chapters completed · ${pct}%</p></div></div><div class="subject-tile-bar"><i style="width:${pct}%"></i></div></div>${sections||'<div class="empty">No chapters match your search or filters.</div>'}`;
 }
 function renderWeekly(){
  let ts=getTargets(),score=weekScore();document.getElementById("weekLabel").textContent=weekDates();document.getElementById("targetScore").textContent=score.target+"%";document.getElementById("targetBar").style.width=score.target+"%";document.getElementById("testScore").textContent=score.test===null?"—":score.test+"%";document.getElementById("testScoreNote").textContent=score.test===null?"No test recorded; not counted as zero.":currentTests().length+" test(s) recorded";document.getElementById("rankCard").textContent=rankName(score.score);document.getElementById("rankExplanation").textContent=score.provisional?"Provisional: test component is waiting for a recorded test.":"Combined score: 70% targets + 30% test marks.";
@@ -267,7 +739,45 @@ function renderWeekly(){
 }
 function renderHistory(){let h=state.history;document.getElementById("historyList").innerHTML=h.length?h.map((x,i)=>{let undoable=!x.undone&&["daily","test","revision","weekly_bonus"].includes(x.kind);return `<div class="history-item"><div><strong>${escapeHtml(x.label)}${x.undone?" (undone)":""}</strong><div class="small">${new Date(x.date).toLocaleString()} ${x.detail?"· "+escapeHtml(x.detail):""}</div>${undoable?`<button class="secondary" style="margin-top:6px;padding:6px 10px;font-size:12px" onclick="undoActivity(${i})">Undo</button>`:""}</div><strong class="${x.delta>=0?"success":""}">${x.delta>0?"+":""}${x.delta} XP</strong></div>`}).join(""):'<div class="empty">No activity yet. Complete a lecture to earn your first XP.</div>'}
 function undoActivity(index){let item=state.history[index];if(!item||item.undone||!["daily","test","revision","weekly_bonus"].includes(item.kind))return;if(!confirm("Undo this action? Its XP and related weekly progress will be reversed."))return;item.undone=true;let delta=Number(item.delta)||0;if(item.kind==="daily"){let day=localDateKey(new Date(item.date));delete state.dailyClaims[day]}else if(item.kind==="weekly_bonus"){delete state.weeklyBonus[item.week||weekKey()]}else{let targetId=item.kind==="revision"?"revision":(item.testType==="Full mock test"?"mock":"chapter");let targets=state.targets[item.week]||[];let target=targets.find(t=>t.id===targetId);if(target)target.done=Math.max(0,(Number(target.done)||0)-1)}addHistory("Undo: "+item.label,-delta,"Correction · original activity retained");Object.assign(state.history[0],{kind:"undo",undoes:item.kind});save()}
-function renderAll(){renderDashboard();renderSyllabus();renderWeekly();renderHistory()}
+const DAILY_QUOTES=[
+"The white coat is earned one focused hour at a time.",
+"Learn the concept today. Use it to save a life tomorrow.",
+"A future doctor is built through small acts of discipline.",
+"Read with curiosity. Revise with purpose. Practice with honesty.",
+"Every NCERT line you master strengthens your foundation.",
+"Your stethoscope dream deserves today's effort.",
+"Don't chase rank for a day. Build the habits that earn it.",
+"A missed question is feedback, not a final diagnosis.",
+"Understand first. Memorise wisely. Recall regularly.",
+"The best preparation is consistent preparation.",
+"One more question today can become confidence tomorrow.",
+"Treat every mistake like a case study: examine, learn, improve.",
+"Medicine needs patience. So does mastering the syllabus.",
+"Your future patients deserve a prepared version of you.",
+"A strong doctor starts as a curious student.",
+"Don't just finish chapters. Build understanding that lasts.",
+"Revise until the facts become familiar under pressure.",
+"The white coat begins with the work nobody sees.",
+"Stay calm, think clearly, and solve the next question.",
+"Consistency is your most reliable study partner.",
+"Every mock test is a check-up for your preparation.",
+"Analyse your errors; don't hide from them.",
+"Small daily revisions prevent big gaps later.",
+"You are training your mind for a responsibility, not just an exam.",
+"Protect your focus like a doctor protects a patient's time.",
+"A difficult topic becomes manageable when you return to it.",
+"Be disciplined with your study and kind to your learning process.",
+"Your dream deserves more than last-minute effort.",
+"Learn deeply today. Serve confidently tomorrow.",
+"Keep going. The journey to the white coat is built one day at a time."
+];
+function getProfileName(){return (localStorage.getItem(PROFILE_NAME_KEY)||"").trim()}
+function editProfileName(){let current=getProfileName();let name=prompt("What should we call you?",current);if(name===null)return;name=name.trim();if(!name){alert("Please enter a name.");return}if(name.length>40){alert("Please keep the name under 40 characters.");return}localStorage.setItem(PROFILE_NAME_KEY,name);renderProfile()}
+function renderProfile(){let name=getProfileName();document.getElementById("profileName").textContent=name||"Student";let s=weekScore(),rank=rankName(s.score),medal=s.score>=95?"🏆":s.score>=85?"💎":s.score>=70?"🥇":s.score>=55?"🥇":s.score>=40?"🥈":"🥉";document.getElementById("profileLeague").textContent=medal+" "+rank+(s.provisional?" · Provisional":"");let photo=localStorage.getItem(PROFILE_PHOTO_KEY),avatar=document.getElementById("profileAvatar");avatar.innerHTML=photo?`<img src="${photo}" alt="Profile picture">`:(name?escapeHtml(name.charAt(0).toUpperCase()):"👤")}
+function handleProfilePhoto(event){let file=event.target.files&&event.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){alert("Please choose an image file.");return}if(file.size>5*1024*1024){alert("Choose an image smaller than 5 MB.");event.target.value="";return}let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let canvas=document.createElement("canvas"),max=360,scale=Math.min(1,max/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);let data=canvas.toDataURL("image/jpeg",.78);try{localStorage.setItem(PROFILE_PHOTO_KEY,data);renderProfile()}catch(e){alert("The photo could not be saved in this browser. Try a smaller image.")}};img.src=reader.result};reader.readAsDataURL(file);event.target.value=""}
+function removeProfilePhoto(){localStorage.removeItem(PROFILE_PHOTO_KEY);renderProfile()}
+function updateClock(){let now=new Date();document.getElementById("liveClock").textContent=now.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});document.getElementById("liveDate").textContent=now.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});let start=new Date(now.getFullYear(),0,0),day=Math.floor((now-start)/86400000);document.getElementById("dailyQuote").textContent=DAILY_QUOTES[day%DAILY_QUOTES.length]}
+function renderAll(){renderDashboard();renderSyllabus();renderWeekly();renderHistory();renderProfile()}
 function toggleLecture(id){
  let l=lectures.find(x=>x.id===id);if(!l)return;let xp=xpFor(l.seconds);
  if(state.completed[id]){
@@ -292,8 +802,22 @@ function logRevision(){let topic=document.getElementById("revisionTopic").value.
 
 function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));if(id==="weekly")renderWeekly();window.scrollTo({top:0,behavior:"smooth"})}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+// On desktop, the fixed sidebar is not a scroll area. Stop wheel events
+// over it so the main workspace does not unexpectedly scroll underneath.
+const workspaceNav = document.querySelector("nav");
+if (workspaceNav) {
+  workspaceNav.addEventListener("wheel", event => {
+    if (window.matchMedia("(min-width: 901px)").matches) {
+      event.preventDefault();
+    }
+  }, { passive: false });
+}
+
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 renderAll();
+updateClock();setInterval(updateClock,1000);
+if(!getProfileName())setTimeout(editProfileName,250);
 const savedClientId=localStorage.getItem(CLIENT_STORAGE);if(savedClientId)document.getElementById("googleClientId").value=savedClientId;
 </script>
 </body>
