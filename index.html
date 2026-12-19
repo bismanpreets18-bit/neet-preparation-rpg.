@@ -411,6 +411,27 @@ html {
 .chapter-copy strong{font-size:11px}.chapter-copy small{font-size:10px}
 @media(max-width:760px){.syllabus-subject-grid{grid-template-columns:1fr}.syllabus-subject-tile{min-height:120px}.syllabus-year-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.syllabus-chapter-grid{grid-template-columns:1fr}.syllabus-detail-title h2{font-size:20px}}
+
+
+/* Interactive progress graphs — matching the bright frosted-glass workspace */
+.overall-progress-tile{width:100%;display:flex;align-items:center;gap:14px;text-align:left;margin:2px 0 12px;padding:16px 18px;border-radius:18px;color:#38264f;background:linear-gradient(115deg,rgba(255,255,255,.88),rgba(229,220,255,.78) 52%,rgba(218,235,255,.82));border:1px solid rgba(255,255,255,.96);box-shadow:0 8px 22px rgba(91,66,138,.09),inset 0 1px 0 #fff}
+.overall-progress-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#a978ed,#7e9de9);color:white;font-size:23px;box-shadow:0 5px 13px rgba(123,91,190,.2)}
+.overall-progress-copy{display:flex;flex:1;flex-direction:column;gap:4px}.overall-progress-copy strong{font-size:15px}.overall-progress-copy small,.overall-progress-action{font-size:11px;color:#716080}.overall-progress-action{font-weight:800;white-space:nowrap}
+.progress-subject{cursor:pointer;text-align:left;color:#392650;border:1px solid rgba(255,255,255,.94);background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(230,222,255,.7));box-shadow:0 6px 17px rgba(91,66,138,.07);transition:transform .15s ease,box-shadow .15s ease}
+.progress-subject:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(91,66,138,.12)}.progress-subject strong{color:#392650}.progress-subject span{color:#756687}.progress-subject .bar{background:rgba(120,96,150,.15)}.progress-subject small{display:block;margin-top:8px;color:#8267a5;font-size:10px;font-weight:750}
+.progress-graph-modal{display:none;position:fixed;z-index:1000;inset:0;padding:22px;background:rgba(37,24,62,.48);align-items:center;justify-content:center}
+.progress-graph-modal.open{display:flex}.progress-graph-card{position:relative;contain:layout paint;width:min(620px,100%);max-height:min(88vh,760px);overflow:auto;overscroll-behavior:contain;padding:26px;border-radius:25px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(239,231,255,.94) 58%,rgba(224,238,255,.94));border:1px solid rgba(255,255,255,.98);box-shadow:0 25px 70px rgba(54,32,91,.25),inset 0 1px 0 #fff;color:#38264f}
+.progress-graph-close{position:absolute;right:17px;top:17px;min-height:34px;padding:5px 10px;background:rgba(255,255,255,.8);color:#5a4672;border:1px solid rgba(137,111,174,.18)}
+.graph-eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:900;color:#9672c4}.progress-graph-card h2{margin:7px 42px 5px 0;font-size:25px;color:#38264f}.graph-subtitle{margin:0;color:#766687;font-size:12px;line-height:1.5}
+.graph-summary{display:flex;align-items:center;gap:22px;margin:22px 0 18px;padding:18px;border-radius:19px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.94)}
+.graph-ring{width:124px;height:124px;flex:0 0 124px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#9168dc var(--progress),rgba(143,119,174,.14) 0);box-shadow:0 5px 16px rgba(107,79,157,.12)}
+.graph-ring>div{width:91px;height:91px;border-radius:50%;background:linear-gradient(145deg,#fff,#f1eaff);display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:inset 0 1px 3px rgba(88,62,130,.08)}
+.graph-ring strong{font-size:25px;color:#50336e}.graph-ring small{font-size:10px;color:#88759a}.graph-stat-copy{display:flex;flex-direction:column;gap:5px}.graph-stat-copy strong{font-size:25px;color:#493064}.graph-stat-copy span{font-size:12px;color:#716080}.graph-stat-copy small{font-size:11px;color:#8b7a9b}
+.graph-divider{height:1px;background:rgba(129,101,163,.17);margin:18px 0}.progress-graph-card h3{font-size:14px;margin:0 0 15px;color:#50366c}.graph-bars{display:flex;flex-direction:column;gap:15px}.graph-row-label{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px;font-size:11px;color:#655276}.graph-row-label strong{white-space:nowrap;color:#5b3f7b}.graph-track{height:11px;border-radius:20px;background:rgba(133,111,158,.14);overflow:hidden}.graph-track i{display:block;height:100%;border-radius:20px;background:var(--graph-tone)}
+.graph-footnote{margin:19px 0 0;padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.55);color:#7b6a8d;font-size:10px;line-height:1.5}
+body.graph-modal-open{overflow:hidden}
+@media(max-width:520px){.progress-graph-modal{padding:12px}.progress-graph-card{padding:20px 16px;border-radius:20px}.graph-summary{gap:14px;padding:13px}.graph-ring{width:104px;height:104px;flex-basis:104px}.graph-ring>div{width:77px;height:77px}.graph-ring strong{font-size:21px}.graph-stat-copy strong{font-size:21px}.overall-progress-action{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -449,6 +470,7 @@ html {
     <div class="card"><h3>🏆 This Week</h3><div class="big" id="weeklyRank">Bronze</div><div class="small" id="weeklyScore">Provisional weekly score: 0</div><div class="bar"><span id="weeklyBar"></span></div><div class="small" id="weekDates"></div></div>
   </div>
   <div class="section-head"><h2>🧬 Subject progress</h2><span class="small">73 videos · 5 playlists</span></div>
+  <button type="button" class="overall-progress-tile" onclick="openProgressGraph('overall')"><span class="overall-progress-icon">✦</span><span class="overall-progress-copy"><strong>Overall syllabus tracker</strong><small id="overallProgressSummary">See your complete NEET preparation progress</small></span><span class="overall-progress-action">View graph ↗</span></button>
   <div class="subject-grid" id="subjectProgress"></div>
   <div class="panel" style="margin-top:16px"><div class="section-head"><h2>🩺 Quick actions</h2></div><div class="row"><button onclick="showView('syllabus')">Continue lectures</button><button class="secondary" onclick="showView('weekly')">Update weekly targets</button><button class="secondary" onclick="showView('tests')">Log a test / revision</button><button class="secondary" onclick="completeDaily()">Complete today's targets (+25 XP)</button></div><p class="small" id="dailyMessage">Daily target reward can be claimed once per calendar day.</p></div>
 </section>
@@ -539,6 +561,12 @@ html {
 <footer>The AIIMS Path <span aria-hidden="true">·</span> Earn your white coat, one day at a time.</footer>
 
 
+<div id="progressGraphModal" class="progress-graph-modal" aria-hidden="true" onclick="if(event.target===this)closeProgressGraph()">
+  <section class="progress-graph-card" role="dialog" aria-modal="true" aria-labelledby="progressGraphTitle">
+    <button class="progress-graph-close secondary" onclick="closeProgressGraph()" aria-label="Close graph">✕</button>
+    <div id="progressGraphContent"></div>
+  </section>
+</div>
 <script>
 const DATA = {
 "Physics":[
@@ -652,7 +680,8 @@ function renderDashboard(){
  state.highestLevel=Math.max(lv.highest,state.highestLevel||1);
  document.getElementById("lectureProgress").textContent=done+" / "+lectures.length;document.getElementById("lectureHours").textContent=durationText(hrs)+" of "+durationText(totalSeconds)+" completed";document.getElementById("syllabusBar").style.width=(done/lectures.length*100)+"%";document.getElementById("remaining").textContent=durationText(totalSeconds-hrs)+" lecture time remaining";
  let s=weekScore();document.getElementById("weeklyRank").textContent=rankName(s.score);document.getElementById("weeklyScore").textContent=(s.provisional?"Provisional ":"")+"weekly score: "+s.score+"/100";document.getElementById("weeklyBar").style.width=s.score+"%";document.getElementById("weekDates").textContent=weekDates();
- document.getElementById("subjectProgress").innerHTML=subjects.map(sub=>{let arr=lectures.filter(l=>l.subject===sub),n=arr.filter(l=>state.completed[l.id]).length;return `<div class="subject"><strong>${sub}</strong><span>${n}/${arr.length} lectures · ${Math.round(n/arr.length*100)}%</span><div class="bar"><span style="width:${n/arr.length*100}%"></span></div></div>`}).join("");
+ document.getElementById("overallProgressSummary").textContent=done+" of "+lectures.length+" lectures completed · "+Math.round(done/lectures.length*100)+"% overall";
+ document.getElementById("subjectProgress").innerHTML=subjects.map(sub=>{let arr=lectures.filter(l=>l.subject===sub),n=arr.filter(l=>state.completed[l.id]).length,pct=arr.length?Math.round(n/arr.length*100):0;return `<button type="button" class="subject progress-subject" onclick="openProgressGraph('${sub.replace(/'/g,"\\'")}')"><strong>${sub}</strong><span>${n}/${arr.length} lectures · ${pct}%</span><div class="bar"><span style="width:${pct}%"></span></div><small>Open progress graph ↗</small></button>`}).join("");
  let today=localDateKey();document.getElementById("dailyMessage").textContent=state.dailyClaims[today]?"Today's +25 XP daily target reward has been claimed.":"Daily target reward can be claimed once per calendar day.";
 }
 function openSyllabusSubject(name){
@@ -800,6 +829,31 @@ function completeWeeklyBonus(){saveTargets();let ts=getTargets();if(state.weekly
 function logTest(){let name=document.getElementById("testName").value.trim(),mark=Number(document.getElementById("testMarks").value),type=document.getElementById("testType").value;if(!name||document.getElementById("testMarks").value===""||!Number.isFinite(mark)||mark<0||mark>100){alert("Enter a test name and a percentage from 0 to 100.");return}let bonus=Math.round(mark/10),delta=10+bonus;state.history.unshift({date:new Date().toISOString(),label:"Test attempted: "+name,delta,detail:type+" · "+mark+"%",kind:"test",mark,week:weekKey(),testType:type});let ts=getTargets(),t=ts.find(x=>x.id==="chapter");if(type==="Full mock test")t=ts.find(x=>x.id==="mock");if(t)t.done=Math.min(Number(t.goal)||0,(Number(t.done)||0)+1);document.getElementById("testName").value="";document.getElementById("testMarks").value="";save();showView("weekly")}
 function logRevision(){let topic=document.getElementById("revisionTopic").value.trim(),subject=document.getElementById("revisionSubject").value,type=document.getElementById("revisionType").value;if(!topic){alert("Enter the topic you revised.");return}addHistory("Revision completed: "+topic,15,subject+" · "+type);Object.assign(state.history[0],{kind:"revision",week:weekKey()});let t=getTargets().find(x=>x.id==="revision");if(t)t.done=Math.min(Number(t.goal)||0,(Number(t.done)||0)+1);document.getElementById("revisionTopic").value="";save()}
 
+function openProgressGraph(subjectName){
+ const allSubjects=["Physics","Biology","Physical Chemistry","Organic Chemistry","Inorganic Chemistry"];
+ const counts=Object.fromEntries(allSubjects.map(name=>[name,{name,total:0,done:0,pct:0}]));
+ let totalDone=0;
+ for(const lecture of lectures){
+  const row=counts[lecture.subject];
+  if(!row)continue;
+  row.total++;
+  if(state.completed[lecture.id]){row.done++;totalDone++;}
+ }
+ const rows=allSubjects.map(name=>{const row=counts[name];row.pct=row.total?Math.round(row.done/row.total*100):0;return row;});
+ const isOverall=subjectName==="overall";
+ const selected=isOverall?rows:rows.filter(row=>row.name===subjectName);
+ const title=isOverall?"Overall syllabus progress":subjectName+" progress";
+ const total=isOverall?lectures.length:selected.reduce((sum,row)=>sum+row.total,0);
+ const done=isOverall?totalDone:selected.reduce((sum,row)=>sum+row.done,0);
+ const pct=total?Math.round(done/total*100):0;
+ const chartRows=isOverall?rows:selected;
+ const colors=["#8e6be8","#4d9de0","#38b99a","#e59acb","#e6ad58"];
+ const bars=chartRows.map((row,index)=>`<div class="graph-row"><div class="graph-row-label"><span>${row.name}</span><strong>${row.done}/${row.total} · ${row.pct}%</strong></div><div class="graph-track"><i style="width:${row.pct}%;--graph-tone:${colors[index%colors.length]}"></i></div></div>`).join("");
+ document.getElementById("progressGraphContent").innerHTML=`<div class="graph-eyebrow">YOUR NEET JOURNEY</div><h2 id="progressGraphTitle">${title}</h2><p class="graph-subtitle">${isOverall?"A clear view of your completed lectures across all five playlists.":"Your completed lectures compared with the full "+subjectName+" playlist."}</p><div class="graph-summary"><div class="graph-ring" style="--progress:${pct*3.6}deg"><div><strong>${pct}%</strong><small>complete</small></div></div><div class="graph-stat-copy"><strong>${done} of ${total}</strong><span>lectures completed</span><small>${total-done} lectures remaining</small></div></div><div class="graph-divider"></div><h3>${isOverall?"Progress by subject":"Subject completion"}</h3><div class="graph-bars">${bars}</div><p class="graph-footnote">Progress updates automatically whenever you tick or untick a lecture. Your XP and completion records are unchanged.</p>`;
+ const modal=document.getElementById("progressGraphModal");
+ modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("graph-modal-open");
+}
+function closeProgressGraph(){const modal=document.getElementById("progressGraphModal");if(!modal)return;modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("graph-modal-open")}
 function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));if(id==="weekly")renderWeekly();window.scrollTo({top:0,behavior:"smooth"})}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
